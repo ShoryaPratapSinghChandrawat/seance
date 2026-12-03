@@ -5,6 +5,7 @@
 - **`SEANCE-demo.mp4`** — a 2:48 (< 3 min) slideshow video of the full deck. Silent;
   the slides carry the explanatory text. A narrated voiceover can be added on request.
 - **`slides/`** — the individual slide PNGs (1600×900), usable as thumbnails.
+- **Live app:** https://seance-production.up.railway.app (also shown on the close slide).
 
 ## What the deck covers
 Project & tagline · the problem · the five-step ritual · hackathon category

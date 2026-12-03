@@ -3,7 +3,7 @@
 ## Summary
 
 - **Spec-driven:** SÉANCE was specified in `.kiro/specs/seance-core/` (`requirements.md` R1–R9, `design.md`, `tasks.md`) and constrained by `.kiro/steering/seance-rules.md` before implementation. Kiro was instructed to treat these as authoritative.
-- **Kiro IDE implemented:** Task 0 and Phase 2 (owner's account, below). Owner reports Phases 3–4 were also driven in Kiro IDE; the published implementation of those phases is committed in `6bcf95a` (see provenance note).
+- **Kiro IDE implemented:** Task 0 and Phase 2 (owner's account, below). Owner reports Phases 3–4 were also driven in Kiro IDE; the published implementation of those phases is committed in `6bcf95a` (see git history).
 - **Other tools:** Antigravity IDE did the Phase 1 scaffold, the read-only audit, and the Git setup/push. Claude, ChatGPT and Antigravity were used as independent reviewers and prompt writers. They are not credited with Kiro's work, and Kiro is not credited with theirs. The published v1 build is recorded in the git history (PR #1).
 - **Hooks / custom agents / MCP:** none evidenced in this repository. **[OWNER: list only what was actually configured and executed in Kiro, or delete this line.]**
 
@@ -59,7 +59,7 @@ Human verification (owner, real browser): sample loads and animates; network tab
 ## Phase 3 — Deterministic SWF analyzer
 
 **Done in Kiro IDE?** Owner reports yes (Kiro IDE, Phases 2–4). Not independently
-verifiable from this repo — see the provenance note. **Published-repo provenance:**
+verifiable from this repo — see the git history. **Published-repo provenance:**
 the analyzer was committed in `6bcf95a` (PR #1); see the git history.
 Attach the Kiro chat export/screenshots as evidence before submission.
 

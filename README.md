@@ -1,5 +1,6 @@
 # SÉANCE
 
+[![Live app](https://img.shields.io/badge/▶%20live%20app-online-22c55e.svg)](https://seance-production.up.railway.app)
 [![CI](https://github.com/ShoryaPratapSinghChandrawat/seance/actions/workflows/ci.yml/badge.svg)](https://github.com/ShoryaPratapSinghChandrawat/seance/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node](https://img.shields.io/badge/node-20%2B-339933.svg)
@@ -18,8 +19,9 @@ runtime, Preservation Passport and chamber UI are all implemented. Automated
 tests (62), type-check and the production build are green in CI. Live-browser
 confirmation has passed on the production build — a sample runs to a **RESURRECTED**
 passport with zero page errors — and a narrated, captioned demo video is included.
-Public deployment is configured for one-click import; see [`docs/DEPLOY.md`](docs/DEPLOY.md)
-and [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+**Deployed live at [seance-production.up.railway.app](https://seance-production.up.railway.app)**
+(Railway); deploy configs for other hosts are in [`docs/DEPLOY.md`](docs/DEPLOY.md)
+and verification in [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 
 ## Pitch kit — direct links
 
@@ -27,6 +29,7 @@ Everything a reviewer needs, one click away:
 
 | Artifact | What it is |
 |---|---|
+| **[🌐 Live app](https://seance-production.up.railway.app)** | The deployed SÉANCE — open it and run a sample to a **RESURRECTED** passport |
 | **[📊 Pitch deck (PPTX)](docs/pitch/SEANCE.pptx)** | 13-slide presentation, 16:9 — problem, the ritual, features, real app screenshots, differentiators, roadmap |
 | **[🎬 App demo video (MP4)](docs/media/seance-demo.mp4)** | **2:00** screen-recorded walkthrough with voiceover + captions, ending at a real **RESURRECTED** passport |
 | **[🎞️ Deck walkthrough video (MP4)](docs/pitch/SEANCE-demo.mp4)** | 2:48 video of the full pitch deck, slide by slide |
@@ -145,7 +148,7 @@ simplest deploy. The repo ships a `Dockerfile`, `railway.json`, `render.yaml` an
 `vercel.json` for one-click import from GitHub — Railway/Render as a single host,
 or Vercel (frontend) + Railway (backend). Step-by-step: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
-> **Live demo:** _add your public URL here after deploying._
+> **Live demo:** **[https://seance-production.up.railway.app](https://seance-production.up.railway.app)** — deployed on Railway.
 
 Other scripts:
 
@@ -216,9 +219,9 @@ and never executes anything. Uploaded files run only in the user's browser.
   without a detected panic; later interactive errors are not captured.
 
 See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the automated verification
-matrix and the live-browser confirmation on the production build. Remaining owner
-release steps: connect a host ([`docs/DEPLOY.md`](docs/DEPLOY.md)) and upload the
-demo video to YouTube.
+matrix and the live-browser confirmation on the production build. The app is
+deployed live at [seance-production.up.railway.app](https://seance-production.up.railway.app).
+Remaining owner release step: upload the demo video to YouTube.
 
 ## Status meanings
 

@@ -10,6 +10,10 @@ runs unchanged on Railway, Render, Fly.io, or any container host.
 > hosting provider connects to GitHub through its own dashboard, and any Ghost
 > Agent key is set as a dashboard environment variable (server-side only).
 
+> **Live instance:** deployed at
+> **[https://seance-production.up.railway.app](https://seance-production.up.railway.app)**
+> (Railway, single Node host). `/api/health` returns `ok:true`.
+
 ---
 
 ## Option A — Single host on Railway (recommended, simplest)
