@@ -23,9 +23,11 @@ Run `npm test` and `npm run build`.
 | Full UI ritual flow | Vitest (jsdom) | `tests/ui.test.tsx` — summon→read→manifest→RESURRECTED passport; non-artifact→CANNOT_RESURRECT; JSON download |
 | Type safety | `tsc --noEmit` | src + server + tests + vite config |
 | Production build | `vite build` | bundles app + fonts; copies Ruffle + samples into `dist/` |
-| License review | dependency scan | 146 packages, **no copyleft**; see `THIRD_PARTY.md` |
+| License review | dependency scan | 160 packages, **no copyleft**; see `THIRD_PARTY.md` |
 
-**Result at last run:** 61 tests passing across 9 files; `tsc` clean; build succeeds.
+**Result at last run:** 61 tests passing across 9 files on **both Node 20.19.0 and
+Node 22.22.3**; `tsc` clean; production build succeeds on both. CI runs the same
+three steps (typecheck · test · build) on Node 20 and 22.
 
 ## Source-verified Ruffle integration (v0.8.0)
 

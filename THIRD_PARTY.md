@@ -6,18 +6,20 @@ license review performed before treating that choice as final.
 
 ## Review result
 
-A scan of the full installed dependency tree (`node_modules`, **146 packages**)
+A scan of the full installed dependency tree (`node_modules`, **160 packages**)
 found **no copyleft licenses** (no GPL / AGPL / LGPL / SSPL). Distribution:
 
 | License | Count | Notes |
 |---|---:|---|
-| MIT | 124 | Permissive |
+| MIT | 135 | Permissive |
 | Apache-2.0 | 5 | Permissive (incl. TypeScript, dev-only) |
 | ISC | 7 | Permissive |
 | BSD-2-Clause / BSD-3-Clause | 4 | Permissive |
 | OFL-1.1 | 3 | SIL Open Font License — the bundled fonts |
 | MIT OR Apache-2.0 | 1 | Ruffle (dual-licensed; used under MIT) |
+| MIT-0 | 2 | MIT No Attribution (permissive, dev transitive) |
 | BlueOak-1.0.0 | 1 | Permissive (`lru-cache`, dev transitive) |
+| CC0-1.0 | 1 | Public-domain dedication (permissive, dev transitive) |
 | CC-BY-4.0 | 1 | Attribution-only data (`caniuse-lite`, build-time) |
 
 All are compatible with distributing SÉANCE under MIT. No GPL component is
@@ -41,11 +43,18 @@ included. Exact versions are pinned in `package-lock.json`.
 | `typescript` | 5.9.3 | Type checking | Dev only | Apache-2.0 |
 | `vitest` | 4.1.12 | Test runner | Dev only | MIT |
 | `fast-check` | 4.11.0 | Property-based testing | Dev only | MIT |
-| `jsdom` | 31.0.1 | DOM test environment | Dev only | MIT |
+| `jsdom` | 27.4.0 | DOM test environment (Node 20-compatible) | Dev only | MIT |
 | `@testing-library/react` | 16.3.3 | UI tests | Dev only | MIT |
 | `@types/node` | 22.20.7 | Node types | Dev only | MIT |
 | `@types/react` | 19.3.3 | React types | Dev only | MIT |
 | `@types/react-dom` | 19.3.0 | React DOM types | Dev only | MIT |
+
+> **Why jsdom is pinned to 27.x:** jsdom 31 depends on `undici` 8, which binds
+> `zlib.createZstdDecompress` at module load — an API only present in Node 22.15+.
+> That made the jsdom test workers crash on Node 20. jsdom 27.4.0 has no `undici`
+> dependency and officially supports Node `^20.19.0 || ^22.12.0`, so the full test
+> suite runs on both Node 20 and 22. This is a dev/test-only dependency; the
+> application itself does not use the npm `undici` package.
 
 ## Self-hosted Ruffle assets
 
