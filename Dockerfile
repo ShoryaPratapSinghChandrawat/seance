@@ -6,9 +6,11 @@
 FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-# postinstall self-hosts Ruffle from the locked dependency (no network/CDN).
-RUN npm ci
+# Skip lifecycle scripts until the application source is present in the image.
+RUN npm ci --ignore-scripts
 COPY . .
+# Generate the pinned, self-hosted Ruffle runtime before the Vite build.
+RUN node scripts/sync-ruffle.mjs
 RUN npm run build
 
 # ---- Run stage: production deps only + the built artifacts ----
