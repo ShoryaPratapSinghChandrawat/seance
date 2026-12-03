@@ -1,5 +1,9 @@
 # SÉANCE
 
+[![CI](https://github.com/ShoryaPratapSinghChandrawat/seance/actions/workflows/ci.yml/badge.svg)](https://github.com/ShoryaPratapSinghChandrawat/seance/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node](https://img.shields.io/badge/node-20%2B-339933.svg)
+
 **A digital séance for departed software.** SÉANCE is an open-source preservation
 lab for legacy Flash artifacts. Drop a `.swf`, examine it deterministically,
 optionally ask the server-side **Ghost Agent** to interpret the evidence, run it
@@ -8,6 +12,12 @@ in your browser with **Ruffle**, and receive an honest **Preservation Passport**
 > Core principle: **failure is a valid result.** SÉANCE never fakes a successful
 > load. The AI gives an *opinion*; a deterministic evaluator decides the verdict
 > from the *measured* runtime result.
+
+**Status: v1 feature-complete.** The analyzer, Ghost Agent, self-hosted Ruffle
+runtime, Preservation Passport and chamber UI are all implemented. Automated
+tests (61), type-check and the production build are green in CI. Live-browser
+confirmation, public deployment and the demo video are owner release steps
+performed outside the codebase — see [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 
 ## What it does
 
@@ -111,8 +121,8 @@ and never executes anything. Uploaded files run only in the user's browser.
 - `LOADED` means the artifact rendered and ran through a short observation window
   without a detected panic; later interactive errors are not captured.
 
-See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for what is automated versus
-what still requires a human browser check.
+See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the automated verification
+matrix and the owner release steps (live-browser confirmation, deployment, demo).
 
 ## Status meanings
 

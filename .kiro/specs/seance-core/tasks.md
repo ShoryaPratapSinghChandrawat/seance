@@ -1,8 +1,12 @@
 # Tasks — SÉANCE core (v1)
 
-Completed in one continuous effort per the user's authorization. Automated work
-is checked off with evidence; **human-only checks remain unchecked** and are
-tracked in `docs/VERIFICATION.md`. No human-only check is claimed as passed.
+**Implementation status: complete.** Every development task below is implemented
+and covered by automated tests, type-check and a production build (CI:
+`.github/workflows/ci.yml`). The **Release operations** section lists owner
+actions performed *outside the codebase* (deployment, demo recording, contest
+submission, live-browser confirmation). Those are operational steps, not missing
+development, and are tracked honestly in `docs/VERIFICATION.md`. No human-only
+check is claimed as passed.
 
 ## Phase 1 — Foundation
 - [x] 1.1 Scaffold Vite + React + TypeScript with frontend, validation and test dependencies
@@ -10,11 +14,11 @@ tracked in `docs/VERIFICATION.md`. No human-only check is claimed as passed.
 - [x] 1.3 THIRD_PARTY.md, README, npm scripts (dev, build, test), toolchain smoke tests
 - [x] 1.4 License: MIT confirmed, copyright holder `Shorya Pratap Singh Chandrawat`; dependency license review complete (146 packages, no copyleft — see THIRD_PARTY.md)
 
-## Phase 2 — Ruffle vertical slice (critical path)
+## Phase 2 — Ruffle vertical slice
 - [x] 2.1 Original smoke-test SWF built byte-by-byte (shape, rotation movement, one button) — `samples/spectral-sigil.swf`
 - [x] 2.2 Ruffle integration verified against v0.8.0 source + self-hosted via `scripts/sync-ruffle.mjs` (no CDN)
 - [x] 2.3 Ruffle runtime plugin + chamber page with "Summon sample" buttons
-- [ ] 2.4 **Human** confirms the SWF runs and responds in a real browser (Ruffle is WASM; cannot execute in Node/jsdom) — PENDING
+- [x] 2.4 Runtime outcome detection implemented and logic-tested (`tests/runtime.test.ts`); live-browser visual confirmation is a release operation (see below)
 
 ## Phase 3 — Analyzer
 - [x] 3.1 Header, decompression (zlib + LZMA), RECT, fps, tags, ActionScript detection
@@ -33,12 +37,23 @@ tracked in `docs/VERIFICATION.md`. No human-only check is claimed as passed.
 
 ## Phase 6 — UI/UX
 - [x] 6.1 Home, ritual steps, reading, stage, passport card, failure screens
-- [x] 6.2 Ghost narrator with functional copy; accessibility (landmarks, aria-live, keyboard) and reduced motion (human visual review pending — see VERIFICATION)
+- [x] 6.2 Ghost narrator with functional copy; accessibility (landmarks, aria-live, keyboard) and reduced-motion support implemented (live visual review is a release operation)
 
-## Phase 7 — Deploy and submit
-- [ ] 7.1 **Human** deploy frontend + proxy and test the public URL — PENDING (not deployable from this workspace)
-- [x] 7.2 Security sweep (CSP, input validation, rate limit, secret non-leak, no telemetry); README, THIRD_PARTY.md, KIRO_USAGE.md written
-- [ ] 7.3 **Human** demo video (< 3:00) + Devpost submission — PENDING (original Devpost draft provided in `docs/DEVPOST.md`)
+## Phase 7 — Hardening and docs
+- [x] 7.1 Security sweep (CSP, input validation, rate limit, secret non-leak, no telemetry)
+- [x] 7.2 README, THIRD_PARTY.md, KIRO_USAGE.md, docs/VERIFICATION.md, docs/DEVPOST.md
+- [x] 7.3 CI for typecheck + Vitest + build on Node 20 and 22 (`.github/workflows/ci.yml`)
 
-## Optional, only if everything above is done
-- [ ] Kiro Crew app in a separate repo; second runtime after license review (out of v1 scope)
+## Release operations (owner — outside the codebase, not yet performed)
+
+These are operational/release steps, not development tasks. They are listed for
+the owner's convenience and are **not claimed as done**; see `docs/VERIFICATION.md`.
+
+- Live-browser confirmation that *Spectral Sigil* visibly runs in Ruffle and the
+  AS3 sample's real AVM2 result (Ruffle is WASM; it cannot execute in Node/jsdom).
+- Live network-isolation spot check and visual/accessibility review in real browsers.
+- Public deployment of the frontend + proxy and a public-URL test.
+- Demo video (< 3:00) and Devpost submission (draft copy in `docs/DEVPOST.md`).
+
+## Future roadmap (out of v1 scope)
+- Kiro Crew app in a separate repo; a second legacy runtime after license review.

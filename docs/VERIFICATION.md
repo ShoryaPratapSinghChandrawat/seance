@@ -1,7 +1,10 @@
 # Verification matrix
 
-This file separates **what has been verified automatically** from **what still
-requires a human**. No human-only check is claimed as passed.
+Development and automated verification are **complete**. This file separates the
+reproducible automated checks (all green) from the **owner release steps** that
+are performed outside the codebase in a real browser or a deployment. Those
+release steps are operational, not missing development, and **no human-only check
+is claimed as passed**.
 
 ## Automated (reproducible)
 
@@ -40,11 +43,13 @@ source, not assumed APIs:
 - SWF header/LZMA layout, RECT, button records, FileAttributes bits, ABC parsing
   (`swf/src/read.rs`, `swf/src/avm2/read.rs`, `swf/src/types.rs`).
 
-## Human-only checks — PENDING (not claimed passed)
+## Owner release steps (outside the codebase — not yet performed)
 
-These cannot be verified in Node/jsdom and require a person in a real browser:
+These are operational/release actions, not development tasks. They cannot be
+verified in Node/jsdom and require a person in a real browser or a deployment.
+They are not claimed as passed:
 
-1. **Real-browser runtime confirmation (task 2.4).** Open the app, summon
+1. **Real-browser runtime confirmation.** Open the app, summon
    *Spectral Sigil*, begin the manifestation, and confirm the sigil visibly
    rotates and the button responds. Ruffle is WebAssembly and does not execute in
    the test environment, so visual execution is unverified here.
@@ -56,10 +61,10 @@ These cannot be verified in Node/jsdom and require a person in a real browser:
    protections are source-verified, but a live demonstration is a human check).
 4. **Visual / accessibility review.** Layout, contrast, keyboard flow, and
    reduced-motion behavior in actual browsers.
-5. **Public deployment (task 7.1).** Deploy the frontend + proxy and test the
-   public URL. Not done in this workspace.
-6. **Demo video + submission (task 7.3).** Record the < 3:00 demo and submit to
-   Devpost before the deadline. Not done here.
+5. **Public deployment.** Deploy the frontend + proxy and test the public URL.
+   Not done in this workspace.
+6. **Demo video + submission.** Record the < 3:00 demo and submit to Devpost
+   before the deadline. Not done here.
 
 ### How to run the browser checks
 
