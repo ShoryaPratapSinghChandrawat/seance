@@ -1,5 +1,8 @@
 # Spec-driven development artifacts (`.kiro/`)
 
+> Full phase-by-phase workflow record (owner's multi-tool account, with a
+> provenance/evidence note): [`.kiro/KIRO_USAGE.md`](.kiro/KIRO_USAGE.md).
+
 SÉANCE is developed against a written specification rather than ad-hoc prompts.
 This document describes the **real artifacts that exist in this repository** and
 how they were used. It does not claim any tooling usage that did not happen.
