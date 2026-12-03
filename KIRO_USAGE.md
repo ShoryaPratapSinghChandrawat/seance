@@ -45,9 +45,10 @@ the steering doc) and can be opened directly in Kiro.
 
 ## Implementation note (no misrepresentation)
 
-The code in this repository was implemented by an AI coding agent operating on
-Arena.ai, working **against these specifications and steering rules**. The
-`.kiro/` documents are the genuine spec artifacts that governed the work; they are
-not fabricated, and no claim is made that the Kiro IDE itself executed the build.
+The code in this repository was implemented **against these specifications and
+steering rules**; the implementation provenance is recorded in the git history
+(commit `6bcf95a`, PR #1). The `.kiro/` documents are the genuine spec artifacts
+that governed the work; they are not fabricated, and no claim is made that the
+Kiro IDE itself executed the build.
 The Ghost Agent described in the product is a SÉANCE feature (an optional
 server-side interpreter), independent of the development tooling.
