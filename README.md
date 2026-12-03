@@ -19,6 +19,15 @@ tests (61), type-check and the production build are green in CI. Live-browser
 confirmation, public deployment and the demo video are owner release steps
 performed outside the codebase — see [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 
+<p align="center">
+  <img src="docs/media/01-home.png" alt="SÉANCE — the preservation chamber" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/media/resurrection.gif" alt="An original Flash sigil running again in Ruffle" width="420"><br>
+  <em>An original Flash artifact, alive again in the browser through self-hosted Ruffle — verdict: <strong>RESURRECTED</strong>.<br>Captured from the real app running in a headless browser, not a mockup.</em>
+</p>
+
 ## What it does
 
 1. **Summon** — drop a `.swf` (or pick an original sample). The bytes are read
@@ -35,6 +44,59 @@ performed outside the codebase — see [`docs/VERIFICATION.md`](docs/VERIFICATIO
    networking restricted. The real `RuntimeOutcome` is measured.
 5. **Passport** — a deterministic evaluator computes `FinalStatus` and issues a
    downloadable Preservation Passport with honest limitations.
+
+## Demo video
+
+A short, captioned walkthrough of the whole ritual — what to click, what each step
+does, and where the project is headed. Captured from the real app (the running
+artifact is genuine Ruffle output, not a mockup).
+
+<p align="center"><img src="docs/media/demo.gif" alt="SÉANCE explainer: summon, read, consult, manifest, passport, and future scope" width="760"></p>
+
+> A narrated, screen-recorded version (< 3:00) can be recorded from
+> [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). The GIF above is the inline,
+> auto-playing demo; GitHub renders GIFs inline but not repository MP4 files.
+
+## Tour — where to click, what it does
+
+**1 · Enter the chamber.** Click **Enter the chamber** (or **Summon a sample**).
+Drop a `.swf` onto the circle, click **Choose an artifact**, or pick one of the
+original samples. The bytes are read locally — never uploaded.
+
+<p align="center"><img src="docs/media/02-dropzone.png" alt="The drop zone and original sample gallery" width="820"></p>
+
+**2 · The Reading.** The deterministic parser shows format, compression, SWF
+version, stage size, frame rate, ActionScript version, SHA-256 and any *potential
+external references* — with a `COMPLETE` / `LIMITED` coverage badge. Nothing here
+is guessed by AI.
+
+<p align="center"><img src="docs/media/03-reading.png" alt="The Reading panel with measured SWF metadata" width="560"></p>
+
+**3 · Consult the Ghost (optional).** Click **Consult the Ghost**. Only the report
+JSON goes to the server proxy; the Ghost returns an *opinion* (cause of death,
+risks, strategy, expected outcome). With no API key it uses a clearly-labelled
+deterministic heuristic. The opinion never decides the verdict.
+
+<p align="center"><img src="docs/media/04-ghost.png" alt="The Ghost Agent interpretation panel" width="560"></p>
+
+**4 · Begin the manifestation.** Click **Begin the manifestation**. Self-hosted
+Ruffle runs the artifact in your browser with networking restricted. The real
+runtime outcome is measured — here the original sigil is genuinely running.
+
+<p align="center"><img src="docs/media/05-stage.png" alt="The Flash artifact running in Ruffle with a LOADED outcome" width="560"></p>
+
+**5 · The Preservation Passport.** A deterministic evaluator issues the verdict
+(`RESURRECTED` here) with the measured evidence and honest limitations. Click
+**Download passport (JSON)** to keep the record, **Print**, or **Summon another**.
+
+<p align="center"><img src="docs/media/06-passport.png" alt="The RESURRECTED Preservation Passport" width="620"></p>
+
+The page also documents **How the séance works** and its **Safety & honest limits**:
+
+<p align="center">
+  <img src="docs/media/07-how.png" alt="How the séance works — four movements" width="820"><br>
+  <img src="docs/media/08-limits.png" alt="Safety and honest limits" width="820">
+</p>
 
 ## Quickstart
 
@@ -132,6 +194,28 @@ matrix and the owner release steps (live-browser confirmation, deployment, demo)
 | `PARTIAL` | Loaded, but LIMITED coverage and/or potential external references |
 | `CANNOT_RESURRECT` | Not a SWF, load failed, or a runtime error occurred |
 | `UNVERIFIED` | Runtime unavailable; runnability could not be measured |
+
+## Future scope (roadmap to production grade)
+
+SÉANCE v1 is a complete, honest SWF preservation lab. The path to an
+industry-grade platform (each item gated on its own security and license review):
+
+- **More legacy runtimes.** Shockwave Director, Java applets (e.g. CheerpJ) and
+  DOS (e.g. js-dos) — each behind a separate threat model and isolation proof,
+  never enabled by default.
+- **Deeper inspection.** Full SWF tag tree, embedded asset extraction
+  (shapes/sprites/sounds), AS3 ABC introspection and a frame-by-frame timeline.
+- **Hardened isolation.** A dedicated sandbox origin for the runtime, automated
+  network-exfiltration / escape tests in CI, and per-artifact permission prompts.
+- **Archival & batch mode.** Process collections, dedupe by SHA-256, and export a
+  preservation catalog with passports.
+- **Evidence-backed compatibility index.** A public, hash-keyed record of measured
+  runtime outcomes — community-contributed, never AI-decided.
+- **Continuous fuzzing & browser CI.** Expand property tests, fuzz the parser
+  continuously, and add headless-browser smoke tests to catch browser-only bugs.
+- **Accessibility & i18n.** Full keyboard/screen-reader audit and localization.
+- **Provenance & rights.** License/provenance metadata and a takedown workflow for
+  contributed artifacts.
 
 ## License
 
