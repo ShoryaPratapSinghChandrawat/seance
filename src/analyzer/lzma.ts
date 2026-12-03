@@ -1,4 +1,10 @@
-import { decompress } from "lzma";
+// Import the environment-agnostic worker build directly. The package index
+// ("lzma") resolves its worker via require("path").join(__dirname, ...), which
+// throws "__dirname is not defined" in the browser bundle. The worker source
+// has no Node globals and exports the same LZMA API in Node and the browser.
+import lzmaWorker from "lzma/src/lzma_worker.js";
+
+const { decompress } = lzmaWorker.LZMA_WORKER;
 
 /**
  * Decode the LZMA body of a ZWS-compressed SWF.

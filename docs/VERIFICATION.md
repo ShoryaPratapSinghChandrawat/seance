@@ -45,16 +45,37 @@ source, not assumed APIs:
 - SWF header/LZMA layout, RECT, button records, FileAttributes bits, ABC parsing
   (`swf/src/read.rs`, `swf/src/avm2/read.rs`, `swf/src/types.rs`).
 
+## Real-browser verification (headless Chromium)
+
+The app was driven end-to-end in a real browser engine (headless Chromium via
+`puppeteer-core` + a self-contained Chromium binary), not just jsdom:
+
+- **Full ritual works:** summon *Spectral Sigil* → Reading (SWF v6, 480×360,
+  24 fps, AS1/2, COMPLETE, no references) → Consult the Ghost (heuristic, offline)
+  → Begin the manifestation → **Ruffle loads and runs the SWF** → `LOADED` →
+  **`RESURRECTED`** passport. No page errors. Screenshots and an animated capture
+  of the running artifact are in [`docs/media/`](media/).
+- **Bug found and fixed:** the `lzma` package index resolves its worker with
+  `require("path").join(__dirname, ...)`, which is undefined in the browser
+  bundle and blanked the entire app. jsdom tests passed because Node has
+  `__dirname`. Fixed by importing the environment-agnostic
+  `lzma/src/lzma_worker.js` directly; added a static regression guard in
+  `tests/analyzer.test.ts`. This is exactly the class of bug a real-browser
+  check catches that unit tests cannot.
+
+This confirms the primary showcase path in a real browser engine. It is not a
+substitute for the cross-browser / interactive checks below.
+
 ## Owner release steps (outside the codebase — not yet performed)
 
 These are operational/release actions, not development tasks. They cannot be
 verified in Node/jsdom and require a person in a real browser or a deployment.
 They are not claimed as passed:
 
-1. **Real-browser runtime confirmation.** Open the app, summon
-   *Spectral Sigil*, begin the manifestation, and confirm the sigil visibly
-   rotates and the button responds. Ruffle is WebAssembly and does not execute in
-   the test environment, so visual execution is unverified here.
+1. **Cross-browser & interactive confirmation.** The Spectral Sigil showcase is
+   confirmed running in headless Chromium (see above). Still worth a human check
+   on your target browsers: the in-artifact button response, Safari/Firefox
+   rendering, and the AS3 sample's real AVM2 result.
 2. **AS3 sample acceptance.** Confirm how Ruffle's AVM2 handles `as3-echo.swf`
    (minimal hand-built ABC). Whatever the real result, the app must report it
    honestly; the analyzer's AS3 *detection* is already automated.

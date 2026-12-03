@@ -9,6 +9,17 @@ import { ArtifactReportSchema } from "../src/analyzer/report";
 
 const sigil = new Uint8Array(readFileSync(join(process.cwd(), "samples", "spectral-sigil.swf")));
 
+describe("browser-safe imports (regression)", () => {
+  // The "lzma" package index resolves its worker via require("path").join(__dirname, ...),
+  // which throws "__dirname is not defined" in the browser bundle and blanks the whole app.
+  // Node/jsdom tests have __dirname, so they cannot catch this — guard the import statically.
+  it("imports the environment-agnostic LZMA worker, not the Node-only package index", () => {
+    const src = readFileSync(join(process.cwd(), "src", "analyzer", "lzma.ts"), "utf8");
+    expect(src).toContain('from "lzma/src/lzma_worker.js"');
+    expect(src).not.toMatch(/from\s+["']lzma["']/);
+  });
+});
+
 describe("analyzer robustness (R2, R9)", () => {
   it("never throws on arbitrary bytes and always returns a schema-valid report", async () => {
     await fc.assert(
