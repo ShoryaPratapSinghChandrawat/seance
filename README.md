@@ -21,6 +21,18 @@ passport with zero page errors — and a narrated, captioned demo video is inclu
 Public deployment is configured for one-click import; see [`docs/DEPLOY.md`](docs/DEPLOY.md)
 and [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 
+## Pitch kit — direct links
+
+Everything a reviewer needs, one click away:
+
+| Artifact | What it is |
+|---|---|
+| **[📊 Pitch deck (PPTX)](docs/pitch/SEANCE.pptx)** | 13-slide presentation, 16:9 — problem, the ritual, features, real app screenshots, differentiators, roadmap |
+| **[🎬 App demo video (MP4)](docs/media/seance-demo.mp4)** | **2:00** screen-recorded walkthrough with voiceover + captions, ending at a real **RESURRECTED** passport |
+| **[🎞️ Deck walkthrough video (MP4)](docs/pitch/SEANCE-demo.mp4)** | 2:48 video of the full pitch deck, slide by slide |
+| **[🚀 Deploy guide](docs/DEPLOY.md)** | One-click Railway / Render / Vercel instructions |
+| **[📝 Kiro write-up template](docs/KIRO_WRITEUP_TEMPLATE.md)** | Honest usage guidance for the submission write-up |
+
 <p align="center">
   <img src="docs/media/01-home.png" alt="SÉANCE — the preservation chamber" width="100%">
 </p>
@@ -59,6 +71,9 @@ artifact is genuine Ruffle output, not a mockup).
 [`docs/media/seance-demo.mp4`](docs/media/seance-demo.mp4). A screen-recorded
 walkthrough of the real production build with voiceover and burned-in captions,
 ending at a genuine **RESURRECTED** passport (zero page errors).
+
+Prefer slides? **[Pitch deck (PPTX)](docs/pitch/SEANCE.pptx)** ·
+**[Deck walkthrough video (2:48)](docs/pitch/SEANCE-demo.mp4)**.
 
 > **YouTube:** _add the public link here after uploading._ The GIF above is the
 > inline, auto-playing preview — GitHub renders GIFs inline but not repository
