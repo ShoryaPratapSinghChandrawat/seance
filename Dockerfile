@@ -6,12 +6,11 @@
 FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-# The postinstall hook runs scripts/sync-ruffle.mjs during npm ci, so scripts/
-# must be present before the install (fixes Railway MODULE_NOT_FOUND build error).
-COPY scripts ./scripts
-# postinstall self-hosts Ruffle from the locked dependency (no network/CDN).
-RUN npm ci
+# Skip lifecycle scripts until the application source is present in the image.
+RUN npm ci --ignore-scripts
 COPY . .
+# Generate the pinned, self-hosted Ruffle runtime before the Vite build.
+RUN node scripts/sync-ruffle.mjs
 RUN npm run build
 
 # ---- Run stage: production deps only + the built artifacts ----
