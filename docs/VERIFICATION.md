@@ -25,7 +25,7 @@ Run `npm test` and `npm run build`.
 | Production build | `vite build` | bundles app + fonts; copies Ruffle + samples into `dist/` |
 | License review | dependency scan | 160 packages, **no copyleft**; see `THIRD_PARTY.md` |
 
-**Result at last run:** 61 tests passing across 9 files on **both Node 20.19.0 and
+**Result at last run:** 62 tests passing across 9 files on **both Node 20.19.0 and
 Node 22.22.3**; `tsc` clean; production build succeeds on both. CI runs the same
 three steps (typecheck · test · build) on Node 20 and 22.
 
@@ -63,14 +63,24 @@ The app was driven end-to-end in a real browser engine (headless Chromium via
   `tests/analyzer.test.ts`. This is exactly the class of bug a real-browser
   check catches that unit tests cannot.
 
-This confirms the primary showcase path in a real browser engine. It is not a
-substitute for the cross-browser / interactive checks below.
+**Re-confirmed on the production build (2026-12-03):** `npm run build && npm start`
+(the exact deployable artifact, served with the production CSP) was driven in
+headless Chromium: *Spectral Sigil* → Reading (COMPLETE) → Ghost (heuristic) →
+manifestation → Ruffle `LOADED` → **`RESURRECTED`** passport **NO. D957E5BF**
+(SHA-256 `d957e5bf…c641c162`), **zero page errors**. `/api/health` returned
+`{ok:true}`; `/`, `/ruffle/ruffle.js` and `/samples/*` served with the strict
+same-origin CSP. This run was recorded as the narrated, captioned demo video
+([`docs/media/seance-demo.mp4`](media/seance-demo.mp4), 2:00).
 
-## Owner release steps (outside the codebase — not yet performed)
+This confirms the primary showcase path in a real browser engine, on both the dev
+server and the production build. It is not a substitute for the cross-browser /
+interactive checks below.
 
-These are operational/release actions, not development tasks. They cannot be
-verified in Node/jsdom and require a person in a real browser or a deployment.
-They are not claimed as passed:
+## Owner release steps (external services — owner actions)
+
+These are operational/release actions in external services, not development
+tasks. The in-repo evidence above is real; the steps below are not claimed as
+passed until the owner performs them:
 
 1. **Cross-browser & interactive confirmation.** The Spectral Sigil showcase is
    confirmed running in headless Chromium (see above). Still worth a human check
@@ -84,10 +94,14 @@ They are not claimed as passed:
    protections are source-verified, but a live demonstration is a human check).
 4. **Visual / accessibility review.** Layout, contrast, keyboard flow, and
    reduced-motion behavior in actual browsers.
-5. **Public deployment.** Deploy the frontend + proxy and test the public URL.
-   Not done in this workspace.
-6. **Demo video + submission.** Record the < 3:00 demo and submit to Devpost
-   before the deadline. Not done here.
+5. **Public deployment.** Configured for one-click import (`Dockerfile`,
+   `railway.json`, `render.yaml`, `vercel.json`) — see [`docs/DEPLOY.md`](DEPLOY.md).
+   The owner connects a host (Railway/Render/Vercel) and tests the public URL;
+   the deploy button is pressed in the provider's dashboard, not here.
+6. **Demo video + submission.** A narrated, captioned 2:00 demo is recorded from
+   the production build ([`docs/media/seance-demo.mp4`](media/seance-demo.mp4)).
+   Remaining: upload it to YouTube (public) and submit to Devpost before the
+   deadline — both are owner actions in external services.
 
 ### How to run the browser checks
 

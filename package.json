@@ -5,6 +5,9 @@
   "type": "module",
   "description": "A digital-preservation lab for legacy Flash artifacts: deterministic analysis, an optional Ghost Agent interpretation, in-browser Ruffle execution, and an honest Preservation Passport.",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "tsc --noEmit && vite build && node scripts/copy-assets.mjs",

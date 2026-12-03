@@ -1,5 +1,12 @@
 # SÉANCE — demo video script (< 3:00)
 
+> **Produced.** The narrated, captioned video is at
+> [`docs/media/seance-demo.mp4`](media/seance-demo.mp4) — **2:00**, 1920×1080,
+> voiceover + burned-in captions, captured from the production build
+> (`npm run build && npm start`) driven in headless Chromium to a real
+> **RESURRECTED** passport (zero page errors). Next: upload it to YouTube (public)
+> and add the link to the README. The script below is the narration/shot list it follows.
+
 A ready-to-record narration + shot list for a screen-recorded demo. The inline
 GIF in the README (`docs/media/demo.gif`) already shows the flow; this script is
 for a fuller, narrated video. Record the screen while performing the clicks and
