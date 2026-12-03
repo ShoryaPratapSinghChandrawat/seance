@@ -3,3 +3,11 @@ dist
 .env
 .DS_Store
 coverage
+
+# Self-hosted Ruffle runtime is regenerated from the locked npm dependency.
+public/ruffle
+
+# Scratch / editor
+*.log
+.idea
+.vscode

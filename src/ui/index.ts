@@ -1,2 +1,12 @@
-// User interface foundation. Product flows are implemented in Phase 6.
-export {};
+export { default as App } from "./App";
+export { default as Background } from "./components/Background";
+export { default as Seal, STATUS_COLOR } from "./components/Seal";
+export { default as StepRail } from "./components/StepRail";
+export { default as DropZone } from "./components/DropZone";
+export { default as ReadingPanel } from "./components/ReadingPanel";
+export { default as GhostPanel } from "./components/GhostPanel";
+export { default as StagePanel } from "./components/StagePanel";
+export { default as PassportCard } from "./components/PassportCard";
+export { default as SpecimenCard } from "./components/SpecimenCard";
+export { default as HowItWorks } from "./components/HowItWorks";
+export { default as Limits } from "./components/Limits";

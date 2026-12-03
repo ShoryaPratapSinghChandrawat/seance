@@ -1,0 +1,80 @@
+# Verification matrix
+
+Development and automated verification are **complete**. This file separates the
+reproducible automated checks (all green) from the **owner release steps** that
+are performed outside the codebase in a real browser or a deployment. Those
+release steps are operational, not missing development, and **no human-only check
+is claimed as passed**.
+
+## Automated (reproducible)
+
+Run `npm test` and `npm run build`.
+
+| Area | How | Evidence |
+|---|---|---|
+| Deterministic analyzer | Vitest unit + fast-check | `tests/analyzer.test.ts` — never throws on arbitrary bytes; every truncation of a valid SWF is LIMITED; non-SWF → UNKNOWN; upload + decompression caps; URL scan rules; SHA-256 matches `node:crypto` |
+| Original samples parse correctly | Vitest | `tests/samples.test.ts` — sigil (COMPLETE/AS1/2/no refs), relic (zlib/2 inert `.invalid` refs), as3-echo (AS3), lzma-vault (LZMA→COMPLETE), fractured (LIMITED), text (UNKNOWN); hashes match |
+| Status evaluator (R5/R9) | Vitest + fast-check | `tests/status.test.ts` — RESURRECTED only when LOADED+COMPLETE+no refs+SWF; UNKNOWN→CANNOT_RESURRECT; RUNTIME_UNAVAILABLE→UNVERIFIED; evaluator takes no Diagnosis (arity 2) |
+| Ghost schema / heuristic / prompt / client | Vitest | `tests/ghost.test.ts` — schema strictness; heuristic deterministic + schema-valid; prompt has no bytes; client falls back on offline/invalid/non-200 |
+| Server proxy (R3/R8) | Vitest (real HTTP) | `tests/server.test.ts` — health; valid report→heuristic offline; invalid/extra/non-JSON→400; oversized→413; method/route boundaries; CSP headers; rate limiter |
+| Ghost provider integration | Vitest (mock fetch) | `tests/ghost.test.ts` — ghost diagnosis returned; **API key never leaks** into response/body; invalid/non-OK/network failure→heuristic; fenced JSON tolerated; unconfigured→no provider call |
+| Passport (R6) | Vitest | `tests/passport.test.ts` — schema-valid; honest reference label; unattempted runtime for non-SWF; limitations present; JSON round-trip |
+| Runtime outcome logic | Vitest (jsdom, mocked player) | `tests/runtime.test.ts` — LOADED on `loadeddata`; LOAD_FAILED on `load()` reject and on timeout; RUNTIME_ERROR on `#panic` in shadow DOM; RUNTIME_UNAVAILABLE when no source; restricted config |
+| Full UI ritual flow | Vitest (jsdom) | `tests/ui.test.tsx` — summon→read→manifest→RESURRECTED passport; non-artifact→CANNOT_RESURRECT; JSON download |
+| Type safety | `tsc --noEmit` | src + server + tests + vite config |
+| Production build | `vite build` | bundles app + fonts; copies Ruffle + samples into `dist/` |
+| License review | dependency scan | 160 packages, **no copyleft**; see `THIRD_PARTY.md` |
+
+**Result at last run:** 61 tests passing across 9 files on **both Node 20.19.0 and
+Node 22.22.3**; `tsc` clean; production build succeeds on both. CI runs the same
+three steps (typecheck · test · build) on Node 20 and 22.
+
+## Source-verified Ruffle integration (v0.8.0)
+
+The adapter was written against the actual bundled build and the Ruffle v0.8.0
+source, not assumed APIs:
+
+- `load({ data })` accepts bytes and rejects on serious load errors (`web/src/lib.rs`).
+- `loadedmetadata` / `loadeddata` events fire when metadata is set (`web/src/lib.rs`).
+- A panic appends a `#panic` element to the player's **open** shadow DOM (`web/src/lib.rs`).
+- `allowNetworking != all` blocks all `navigate_to_url`; AVM2 `URLLoader.load`
+  errors when `allowNetworking == none` (`web/src/navigator.rs`,
+  `core/src/avm2/globals/flash/net/url_loader.rs`).
+- AVM1 `XML.load`/`sendAndLoad` do **not** check `allow_networking`
+  (`core/src/avm1/globals/xml.rs`) → the CSP `connect-src` is the backstop.
+- SWF header/LZMA layout, RECT, button records, FileAttributes bits, ABC parsing
+  (`swf/src/read.rs`, `swf/src/avm2/read.rs`, `swf/src/types.rs`).
+
+## Owner release steps (outside the codebase — not yet performed)
+
+These are operational/release actions, not development tasks. They cannot be
+verified in Node/jsdom and require a person in a real browser or a deployment.
+They are not claimed as passed:
+
+1. **Real-browser runtime confirmation.** Open the app, summon
+   *Spectral Sigil*, begin the manifestation, and confirm the sigil visibly
+   rotates and the button responds. Ruffle is WebAssembly and does not execute in
+   the test environment, so visual execution is unverified here.
+2. **AS3 sample acceptance.** Confirm how Ruffle's AVM2 handles `as3-echo.swf`
+   (minimal hand-built ABC). Whatever the real result, the app must report it
+   honestly; the analyzer's AS3 *detection* is already automated.
+3. **Network-isolation spot check.** In a real browser, confirm an artifact that
+   attempts a fetch/navigation is blocked by the config + CSP (the layered
+   protections are source-verified, but a live demonstration is a human check).
+4. **Visual / accessibility review.** Layout, contrast, keyboard flow, and
+   reduced-motion behavior in actual browsers.
+5. **Public deployment.** Deploy the frontend + proxy and test the public URL.
+   Not done in this workspace.
+6. **Demo video + submission.** Record the < 3:00 demo and submit to Devpost
+   before the deadline. Not done here.
+
+### How to run the browser checks
+
+```sh
+npm install
+npm run dev      # open the printed URL
+```
+
+Summon each sample, manifest it, and compare the on-screen verdict with the
+expected path in `samples/README.md`. For production CSP behavior, use
+`npm run build && npm start`.
