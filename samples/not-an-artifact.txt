@@ -1,0 +1,5 @@
+SEANCE field note 000.
+
+This plain-text file is a deliberate non-artifact fixture.
+It carries no FWS/CWS/ZWS signature, so the analyzer reports format UNKNOWN.
+It exists to demonstrate that failure is a valid, honest result.
