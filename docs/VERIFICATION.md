@@ -94,10 +94,10 @@ passed until the owner performs them:
    protections are source-verified, but a live demonstration is a human check).
 4. **Visual / accessibility review.** Layout, contrast, keyboard flow, and
    reduced-motion behavior in actual browsers.
-5. **Public deployment.** Configured for one-click import (`Dockerfile`,
-   `railway.json`, `render.yaml`, `vercel.json`) — see [`docs/DEPLOY.md`](DEPLOY.md).
-   The owner connects a host (Railway/Render/Vercel) and tests the public URL;
-   the deploy button is pressed in the provider's dashboard, not here.
+5. **Public deployment — DONE.** Deployed on Railway at
+   **[https://seance-production.up.railway.app](https://seance-production.up.railway.app)**.
+   Verified serving: `/api/health` returns `{"ok":true,...}` and the homepage
+   renders the full chamber. Deploy configs for other hosts: [`docs/DEPLOY.md`](DEPLOY.md).
 6. **Demo video + submission.** A narrated, captioned 2:00 demo is recorded from
    the production build ([`docs/media/seance-demo.mp4`](media/seance-demo.mp4)).
    Remaining: upload it to YouTube (public) and submit to Devpost before the

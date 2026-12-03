@@ -9,6 +9,11 @@ SÉANCE — a digital séance for departed software
 ## Tagline
 Bring legacy Flash artifacts back to life in the browser — with an honest verdict, not a fake one.
 
+## Try it / links
+- **Live app:** https://seance-production.up.railway.app
+- **Source:** https://github.com/ShoryaPratapSinghChandrawat/seance
+- **Demo video:** `docs/media/seance-demo.mp4` (2:00, narrated + captions) — add the YouTube link once uploaded.
+
 ## What it does
 SÉANCE is a preservation lab for Flash (`.swf`) artifacts left behind when the
 Flash Player was discontinued. You drop a file; SÉANCE examines it with a
