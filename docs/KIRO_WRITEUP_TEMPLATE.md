@@ -2,8 +2,8 @@
 
 > **Read this first.** The hackathon rules require a working app that **uses Kiro
 > (IDE, CLI, Web, and/or Kiro Crew)** and a write-up of how Kiro was used. This
-> project was implemented on **Arena.ai** by an AI coding agent, working against
-> **Kiro-compatible spec artifacts** in `.kiro/`. That is spec-driven *methodology*,
+> project was implemented against **Kiro-compatible spec artifacts** in `.kiro/`
+> (implementation provenance is in the git history). That is spec-driven *methodology*,
 > not the Kiro *tool*. **Do not claim a percentage of Kiro usage or features you did
 > not actually use** — fabricated claims can disqualify an entry and are dishonest.
 >

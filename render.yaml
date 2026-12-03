@@ -13,10 +13,11 @@ services:
         value: 0.0.0.0
       - key: NODE_ENV
         value: production
-      # Optional Ghost Agent — set these in the Render dashboard, never commit them:
-      # - key: GHOST_API_KEY
+      # Optional Ghost Agent — set these in the Render dashboard, never commit them.
+      # The server reads AI_API_KEY / AI_API_BASE / AI_MODEL (not GHOST_API_*):
+      # - key: AI_API_KEY
       #   sync: false
-      # - key: GHOST_API_URL
+      # - key: AI_API_BASE
       #   sync: false
-      # - key: GHOST_MODEL
+      # - key: AI_MODEL
       #   sync: false

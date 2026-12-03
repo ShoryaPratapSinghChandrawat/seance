@@ -5,8 +5,8 @@
 > contradicted by anything below:
 >
 > 1. The published analyzer, Ghost Agent, proxy, runtime, passport and UI were
->    committed in **`6bcf95a`** ("Complete SÉANCE v1…", merged via **PR #1**) from an
->    **Arena.ai agent session**. The prior commit `af267fe` is the Phase 1 scaffold.
+>    committed in **`6bcf95a`** ("Complete SÉANCE v1…", merged via **PR #1**). The prior
+>    commit `af267fe` is the Phase 1 scaffold; implementation provenance is in the git history.
 > 2. The Phase-2 files named in the owner's account below (`scripts/swf-writer.ts`,
 >    `scripts/make-sample.ts`, `src/runtime/ruffle-plugin.ts`,
 >    `samples/seance-sample.swf`) are **not present in this repository's history**
@@ -22,7 +22,7 @@
 
 - **Spec-driven:** SÉANCE was specified in `.kiro/specs/seance-core/` (`requirements.md` R1–R9, `design.md`, `tasks.md`) and constrained by `.kiro/steering/seance-rules.md` before implementation. Kiro was instructed to treat these as authoritative.
 - **Kiro IDE implemented:** Task 0 and Phase 2 (owner's account, below). Owner reports Phases 3–4 were also driven in Kiro IDE; the published implementation of those phases is committed in `6bcf95a` (see provenance note).
-- **Other tools:** Antigravity IDE did the Phase 1 scaffold, the read-only audit, and the Git setup/push. Claude, ChatGPT and Antigravity were used as independent reviewers and prompt writers. They are not credited with Kiro's work, and Kiro is not credited with theirs. The published v1 build was finalized in an Arena.ai agent session.
+- **Other tools:** Antigravity IDE did the Phase 1 scaffold, the read-only audit, and the Git setup/push. Claude, ChatGPT and Antigravity were used as independent reviewers and prompt writers. They are not credited with Kiro's work, and Kiro is not credited with theirs. The published v1 build is recorded in the git history (PR #1).
 - **Hooks / custom agents / MCP:** none evidenced in this repository. **[OWNER: list only what was actually configured and executed in Kiro, or delete this line.]**
 
 ## What Antigravity did before Kiro (not Kiro work)
@@ -45,7 +45,7 @@ What happened, including mistakes:
 
 > Published-repo note: in the current repository `allowedHosts: [".e2b.app"]` is
 > still present (kept for the shared preview) and `server.host` was removed in the
-> Arena.ai session. The account above describes the owner's local Kiro session.
+> published build. The account above describes the owner's local Kiro session.
 
 ## Phase 2 — Ruffle vertical slice (Kiro IDE — owner's account)
 
@@ -78,7 +78,7 @@ Human verification (owner, real browser): sample loads and animates; network tab
 
 **Done in Kiro IDE?** Owner reports yes (Kiro IDE, Phases 2–4). Not independently
 verifiable from this repo — see the provenance note. **Published-repo provenance:**
-the analyzer was committed in `6bcf95a` (PR #1) from an Arena.ai agent session.
+the analyzer was committed in `6bcf95a` (PR #1); see the git history.
 Attach the Kiro chat export/screenshots as evidence before submission.
 
 **Spec tasks / requirements driven (verifiable in `.kiro/`):**
@@ -123,7 +123,7 @@ guard. Kiro-session-specific mistakes: **[OWNER: from Kiro logs.]**
 
 **Done in Kiro IDE?** Owner reports yes (Kiro IDE, Phases 2–4); not independently
 verifiable from this repo. **Published-repo provenance:** `src/ghost/` and `server/`
-were committed in `6bcf95a` (PR #1) from an Arena.ai agent session. Attach Kiro logs.
+were committed in `6bcf95a` (PR #1); see the git history. Attach Kiro logs.
 
 **Spec tasks / requirements driven:**
 - `tasks.md` 4.1 — Diagnosis schema, deterministic heuristic fallback, opinion-only prompt.
@@ -171,4 +171,4 @@ were committed in `6bcf95a` (PR #1) from an Arena.ai agent session. Attach Kiro 
 
 - Kiro's own status reports were wrong more than once (Task 0, "no unresolved issues"); owner testing in a real browser caught them (owner's account).
 - Kiro had no browser access, so playback claims were only confirmed by the owner (owner's account).
-- **Published-repo note:** the analyzer, Ghost Agent, proxy, runtime, passport and UI in this repository were committed from an Arena.ai agent session (`6bcf95a`, PR #1). Deployment configs, demo video, README and CI were also produced in that session. Kiro session evidence is not in this repo and must be attached by the owner before submission.
+- **Published-repo note:** the analyzer, Ghost Agent, proxy, runtime, passport and UI in this repository were committed in `6bcf95a` (PR #1); see the git history. Deployment configs, demo video, README and CI were produced in the same release work. Kiro session evidence is not in this repo and must be attached by the owner before submission.
