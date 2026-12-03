@@ -6,7 +6,8 @@
 FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-# postinstall self-hosts Ruffle from the locked dependency (no network/CDN).
+# postinstall runs scripts/sync-ruffle.mjs, so scripts must exist before npm ci.
+COPY scripts ./scripts
 RUN npm ci
 COPY . .
 RUN npm run build
