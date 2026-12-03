@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.git
+.github
+.kiro
+docs
+tests
+public/ruffle
+.env
+.env.*
+*.log
+.idea
+.vscode
+.DS_Store

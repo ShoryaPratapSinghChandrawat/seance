@@ -15,9 +15,11 @@ in your browser with **Ruffle**, and receive an honest **Preservation Passport**
 
 **Status: v1 feature-complete.** The analyzer, Ghost Agent, self-hosted Ruffle
 runtime, Preservation Passport and chamber UI are all implemented. Automated
-tests (61), type-check and the production build are green in CI. Live-browser
-confirmation, public deployment and the demo video are owner release steps
-performed outside the codebase — see [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+tests (62), type-check and the production build are green in CI. Live-browser
+confirmation has passed on the production build — a sample runs to a **RESURRECTED**
+passport with zero page errors — and a narrated, captioned demo video is included.
+Public deployment is configured for one-click import; see [`docs/DEPLOY.md`](docs/DEPLOY.md)
+and [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 
 <p align="center">
   <img src="docs/media/01-home.png" alt="SÉANCE — the preservation chamber" width="100%">
@@ -53,9 +55,15 @@ artifact is genuine Ruffle output, not a mockup).
 
 <p align="center"><img src="docs/media/demo.gif" alt="SÉANCE explainer: summon, read, consult, manifest, passport, and future scope" width="760"></p>
 
-> A narrated, screen-recorded version (< 3:00) can be recorded from
-> [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). The GIF above is the inline,
-> auto-playing demo; GitHub renders GIFs inline but not repository MP4 files.
+**▶ Full narrated demo — 2:00 (under 3:00):**
+[`docs/media/seance-demo.mp4`](docs/media/seance-demo.mp4). A screen-recorded
+walkthrough of the real production build with voiceover and burned-in captions,
+ending at a genuine **RESURRECTED** passport (zero page errors).
+
+> **YouTube:** _add the public link here after uploading._ The GIF above is the
+> inline, auto-playing preview — GitHub renders GIFs inline but not repository
+> MP4 files, so the full video is linked above. Recording notes:
+> [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## Tour — where to click, what it does
 
@@ -105,20 +113,29 @@ sample.
 
 ```sh
 npm install        # also self-hosts Ruffle into public/ruffle (postinstall)
-npm run dev        # Vite (0.0.0.0:5173) + Ghost proxy (127.0.0.1:8787, proxied at /api)
+npm run dev        # Vite dev server + Ghost proxy (API proxied at /api)
 ```
 
-Open the printed URL. To run the production build:
+Open **http://localhost:5173**. To run the production build:
 
 ```sh
 npm run build      # type-check + Vite build + copy samples into dist/
 npm start          # single Node server serves dist/ and /api with a strict CSP
 ```
 
+### Deploy a public test build
+
+`npm start` serves the frontend and API together, so a single Node host is the
+simplest deploy. The repo ships a `Dockerfile`, `railway.json`, `render.yaml` and
+`vercel.json` for one-click import from GitHub — Railway/Render as a single host,
+or Vercel (frontend) + Railway (backend). Step-by-step: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+> **Live demo:** _add your public URL here after deploying._
+
 Other scripts:
 
 ```sh
-npm test           # Vitest + fast-check (61 tests)
+npm test           # Vitest + fast-check (62 tests)
 npm run typecheck  # tsc --noEmit
 npm run samples    # regenerate the original sample artifacts
 ```
@@ -184,7 +201,9 @@ and never executes anything. Uploaded files run only in the user's browser.
   without a detected panic; later interactive errors are not captured.
 
 See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the automated verification
-matrix and the owner release steps (live-browser confirmation, deployment, demo).
+matrix and the live-browser confirmation on the production build. Remaining owner
+release steps: connect a host ([`docs/DEPLOY.md`](docs/DEPLOY.md)) and upload the
+demo video to YouTube.
 
 ## Status meanings
 

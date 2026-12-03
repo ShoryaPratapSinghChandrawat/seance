@@ -61,7 +61,8 @@ function serveSamples(): Plugin {
 export default defineConfig({
   plugins: [react(), serveSamples()],
   server: {
-    host: "0.0.0.0",
+    // No hardcoded host: plain `vite` binds localhost. The dev orchestrator
+    // (scripts/dev.mjs) passes --host for the shared preview/LAN when needed.
     port: 5173,
     allowedHosts: [".e2b.app"],
     headers: { "Content-Security-Policy": CSP_DEV },
@@ -70,7 +71,6 @@ export default defineConfig({
     },
   },
   preview: {
-    host: "0.0.0.0",
     port: 4173,
     allowedHosts: [".e2b.app"],
   },

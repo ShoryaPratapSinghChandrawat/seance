@@ -1,0 +1,22 @@
+# Render Blueprint — single Node host (frontend + /api together).
+# Deploy: push this repo to GitHub, then "New +" -> "Blueprint" in Render.
+services:
+  - type: web
+    name: seance
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
+      # Optional Ghost Agent — set these in the Render dashboard, never commit them:
+      # - key: GHOST_API_KEY
+      #   sync: false
+      # - key: GHOST_API_URL
+      #   sync: false
+      # - key: GHOST_MODEL
+      #   sync: false
