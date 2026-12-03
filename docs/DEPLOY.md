@@ -23,11 +23,12 @@ One URL serves everything. No CORS, no split, no CSP surprises.
    runs `npm start`. The health check hits `/api/health`.
 4. **Settings → Networking → Generate Domain** to get a public
    `https://<app>.up.railway.app` URL.
-5. (Optional) **Variables** → add `GHOST_API_KEY`, `GHOST_API_URL`, `GHOST_MODEL`
-   to enable the AI Ghost Agent. Without them the app uses the clearly-labelled
-   deterministic heuristic — everything else works.
-6. Open the URL and run the **Spectral Sigil** sample to a `RESURRECTED` passport
-   (see "Post-deploy confirmation" below).
+5. (Optional) **Variables** → set `AI_API_KEY` to enable the AI Ghost Agent.
+   Optionally set `AI_API_BASE` (defaults to `https://api.openai.com/v1`) and
+   `AI_MODEL` (defaults to `gpt-4o-mini`). These are the exact names read by
+   the server; do not use the older `GHOST_API_*` names. Without `AI_API_KEY`,
+   the app uses the clearly-labelled deterministic heuristic — everything else works.
+6. Open the URL and complete the checks under "Post-deploy confirmation" below.
 
 `PORT` is injected by Railway; `HOST=0.0.0.0` is set in the Dockerfile. Nothing
 else to configure.
@@ -73,23 +74,34 @@ docker run -p 8787:8787 -e PORT=8787 seance
 |---|---|---|---|
 | `PORT` | host-injected | `8787` | Listen port |
 | `HOST` | no | `0.0.0.0` | Bind address |
-| `GHOST_API_KEY` | no | — | Enables the AI Ghost Agent (server-side only) |
-| `GHOST_API_URL` | no | — | OpenAI-compatible chat endpoint |
-| `GHOST_MODEL` | no | — | Model name |
+| `AI_API_KEY` | no | — | Enables the AI Ghost Agent (server-side only) |
+| `AI_API_BASE` | no | `https://api.openai.com/v1` | OpenAI-compatible API base URL |
+| `AI_MODEL` | no | `gpt-4o-mini` | Model name |
+| `AI_PROVIDER` | no | `openai-compatible` | Provider label |
+| `AI_TIMEOUT_MS` | no | `25000` | Provider request timeout in milliseconds |
 | `RATE_LIMIT_MAX` | no | `12` | `/api/diagnose` requests per minute per IP |
 
-Without Ghost variables the app is fully functional with the deterministic
-heuristic. **Never commit `.env` or keys.** `.env` is git-ignored; `.env.example`
-lists names only.
+Without `AI_API_KEY` the app is fully functional with the deterministic
+heuristic. The variables must be configured on the server, not in the browser.
+**Never commit `.env` or keys.** `.env` is git-ignored; `.env.example`
+lists names only. The code reads `AI_API_KEY`, `AI_API_BASE`, and `AI_MODEL`;
+the `GHOST_API_*` names are not recognized.
 
 ## Post-deploy confirmation (do this before recording the demo)
 
-1. Open the public URL.
+1. Open the public URL. `GET /api/health` should return JSON with `ok: true`.
 2. Click **Enter the chamber → Summon a sample → Spectral Sigil**.
-3. Wait for **The Reading** (COMPLETE), optionally **Consult the Ghost**.
-4. Click **Begin the manifestation** and let Ruffle run the sigil.
-5. Confirm the passport reads **RESURRECTED** and download the JSON.
-6. `GET /api/health` should return `{"ok":true,...}`.
+3. Wait for **The Reading** (`COMPLETE`), then click **Begin the manifestation**.
+   Confirm Ruffle reports `LOADED` and the final passport reads `RESURRECTED`.
+4. Summon **Haunted Relic** and confirm its final passport is `PARTIAL`.
+5. Upload a plain-text `.txt` file (or use **Not an artifact**). It should be
+   identified as `UNKNOWN` and must never reach `LOADED` or `RESURRECTED`;
+   the final status should be `CANNOT_RESURRECT`.
+6. Open **Consult the Ghost**. When `AI_API_KEY` is not configured, confirm the
+   response is explicitly labelled as the deterministic heuristic fallback.
+   When testing this fallback on an already-configured service, use a staging
+   deployment or temporarily clear the variable and redeploy; do not expose the
+   key in chat, URLs, browser code, or logs.
 
 Record this run for the demo video (`docs/DEMO_SCRIPT.md`). Keep the browser
 language set (Ruffle reads `navigator.language`).
