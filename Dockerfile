@@ -6,10 +6,11 @@
 FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-# postinstall runs scripts/sync-ruffle.mjs, so scripts must exist before npm ci.
-COPY scripts ./scripts
-RUN npm ci
+# Skip lifecycle scripts until the application source is present in the image.
+RUN npm ci --ignore-scripts
 COPY . .
+# Generate the pinned, self-hosted Ruffle runtime before the Vite build.
+RUN node scripts/sync-ruffle.mjs
 RUN npm run build
 
 # ---- Run stage: production deps only + the built artifacts ----
