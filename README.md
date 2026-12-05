@@ -31,7 +31,7 @@ Everything a reviewer needs, one click away:
 |---|---|
 | **[🌐 Live app](https://seance-production.up.railway.app)** | The deployed SÉANCE — open it and run a sample to a **RESURRECTED** passport |
 | **[📊 Pitch deck (PPTX)](docs/pitch/SEANCE.pptx)** | 13-slide presentation, 16:9 — problem, the ritual, features, real app screenshots, differentiators, roadmap |
-| **[🎬 App demo video (MP4)](docs/media/seance-demo.mp4)** | **2:00** screen-recorded walkthrough with voiceover + captions, ending at a real **RESURRECTED** passport |
+| **[🎬 App demo video (MP4)](docs/media/seance-demo.mp4)** | **2:01** narrated walkthrough of the new chamber with voiceover + captions, ending at a real **RESURRECTED** passport |
 | **[✨ Cinematic promo (MP4)](docs/media/seance-promo.mp4)** | **0:20** real screen recording of the redesigned 3D experience — living hero, the Archive, and the full ritual to a **RESURRECTED** passport |
 | **[🎞️ Deck walkthrough video (MP4)](docs/pitch/SEANCE-demo.mp4)** | 2:48 video of the full pitch deck, slide by slide |
 | **[🚀 Deploy guide](docs/DEPLOY.md)** | One-click Railway / Render / Vercel instructions |
@@ -71,10 +71,10 @@ artifact is genuine Ruffle output, not a mockup).
 
 <p align="center"><img src="docs/media/demo.gif" alt="SÉANCE explainer: summon, read, consult, manifest, passport, and future scope" width="760"></p>
 
-**▶ Full narrated demo — 2:00 (under 3:00):**
-[`docs/media/seance-demo.mp4`](docs/media/seance-demo.mp4). A screen-recorded
-walkthrough of the real production build with voiceover and burned-in captions,
-ending at a genuine **RESURRECTED** passport (zero page errors).
+**▶ Full narrated demo — 2:01 (under 3:00):**
+[`docs/media/seance-demo.mp4`](docs/media/seance-demo.mp4). A narrated walkthrough
+of the new chamber, captured from the real production build with voiceover and
+burned-in captions, ending at a genuine **RESURRECTED** passport (zero page errors).
 
 Prefer slides? **[Pitch deck (PPTX)](docs/pitch/SEANCE.pptx)** ·
 **[Deck walkthrough video (2:48)](docs/pitch/SEANCE-demo.mp4)**.

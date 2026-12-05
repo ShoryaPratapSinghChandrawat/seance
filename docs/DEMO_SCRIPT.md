@@ -1,7 +1,7 @@
 # SÉANCE — demo video script (< 3:00)
 
 > **Produced.** The narrated, captioned video is at
-> [`docs/media/seance-demo.mp4`](media/seance-demo.mp4) — **2:00**, 1920×1080,
+> [`docs/media/seance-demo.mp4`](media/seance-demo.mp4) — **2:01**, 1920×1080,
 > voiceover + burned-in captions, captured from the production build
 > (`npm run build && npm start`) driven in headless Chromium to a real
 > **RESURRECTED** passport (zero page errors). The script below is the

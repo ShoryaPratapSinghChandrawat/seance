@@ -12,7 +12,7 @@ Bring legacy Flash artifacts back to life in the browser — with an honest verd
 ## Try it / links
 - **Live app:** https://seance-production.up.railway.app
 - **Source:** https://github.com/ShoryaPratapSinghChandrawat/seance
-- **Demo video:** `docs/media/seance-demo.mp4` (2:00, narrated + captions).
+- **Demo video:** `docs/media/seance-demo.mp4` (2:01, narrated + captions).
 - **Cinematic promo:** `docs/media/seance-promo.mp4` (0:20, the 3D chamber + full ritual).
 
 ## What it does
