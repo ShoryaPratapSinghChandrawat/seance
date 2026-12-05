@@ -6,6 +6,81 @@ are performed outside the codebase in a real browser or a deployment. Those
 release steps are operational, not missing development, and **no human-only check
 is claimed as passed**.
 
+## Reliability & safety hardening (v1.1 pass)
+
+A targeted, evidence-backed hardening pass over the existing app — no rewrite, no
+feature expansion, no change to the deterministic analysis, Passport semantics,
+Ghost-as-opinion rule, Ruffle version/configuration, or license. Three genuine
+improvements, each covered by a new automated test:
+
+1. **Static serving of untrusted paths.** Malformed percent-encoding (`/%zz`) and
+   embedded NUL bytes (`/foo%00bar`) now return **400** instead of falling through
+   to a 500; a missing file *with an extension* returns a real **404** (the HTML
+   shell is never substituted for a missing JS/CSS/asset); extensionless client
+   routes still resolve to the app shell (SPA). Path traversal stays confined to
+   the static root. Verified by `tests/server.test.ts` against a deterministic
+   fixture (via the `SEANCE_STATIC_DIR` test seam) and by live HTTP on the
+   production server: `/assets/missing.js`→404, `/archive/spectral-sigil`→200,
+   `/%zz`→400, `/foo%00bar`→400, `/../package.json`→404 (confined).
+2. **Ghost provider response cap.** `server/ghost.ts` refuses an unexpectedly
+   large model response by declared `Content-Length` (256 KB cap) *before*
+   buffering it, falling back to the labelled heuristic — defense-in-depth against
+   a misbehaving provider. Chunked responses remain bounded by the request
+   timeout. Verified by `tests/ghost.test.ts` (oversized → heuristic, body never
+   read).
+3. **Ruffle load resilience.** A failed self-hosted runtime-script load no longer
+   permanently disables playback: the cached rejection is cleared so a later
+   manifestation retries. Verified by `tests/runtime-load.test.ts` (first load
+   fails → `RUNTIME_UNAVAILABLE`, second load → `LOADED`).
+
+**Result:** typecheck clean; **68 tests across 10 files** green (was 62/9);
+production build succeeds. No existing behavior or test was removed.
+
+## Cinematic 3D redesign (presentation pass)
+
+A full visual redesign of the presentation layer around the unchanged application
+core. The analyzer, Ghost client, Passport evaluator, Ruffle adapter, server, and
+all ritual semantics are untouched; the six original samples and their measured
+outcomes are unchanged. What changed is how the app is staged:
+
+- **Living WebGL atmosphere.** A lazy-loaded particle/volumetric-light environment
+  behind the whole page that reacts to both pointer and page scroll, plus a hero
+  séance table (obsidian pedestal, engraved rune ring, crystalline planchette, energy
+  rings, flickering candlelight) with four floating digital relics — floppy disk, CRT
+  terminal, resurrection log, spectral invader. All geometry and textures are
+  procedural (no external assets); the log's artifact count is derived from the real
+  sample manifest, never an invented statistic.
+- **Interactive relics → real actions.** Each relic glows on hover (emissive boost +
+  scale + pointer cursor) and clicks through to a real destination: floppy → the
+  Archive, resurrection log → How It Works, CRT → the Chamber, spectral invader →
+  summons the Spectral Sigil sample; the planchette also opens the Chamber. These are
+  pointer enhancements — every action is equally reachable via keyboard-accessible
+  nav links, hero CTAs and Archive cards (the canvas is `aria-hidden`).
+- **Scroll-driven How It Works.** The four movements reveal on scroll with a progress
+  line that draws across the pipeline as the section advances (`useScroll`).
+- **Capability-gated rendering.** `useCapability` honors `prefers-reduced-motion`
+  (static original SVG sigil instead of WebGL), simplifies to a static low-quality
+  scene on small/low-core devices, and falls back to the SVG sigil when WebGL is
+  unavailable. `MotionConfig reducedMotion="user"` and a CSS reduced-motion block
+  cover the DOM layer. The 3D chunks are code-split and only fetched on capable
+  devices.
+- **Real data only.** The Archive renders the six actual samples with their honest
+  DEMO/FIXTURE tags and measured outcome paths; the chamber binds to the real
+  summon → reading → ghost → manifestation → passport flow and real APIs.
+
+**Verified in a real headless Chromium against the production build:** WebGL canvas
+active; the full ritual driven through the real UI (summon Spectral Sigil → reading
+→ consult → manifest) ends at a genuine **RESURRECTED** passport with **zero
+console/page/CSP errors**; the mobile viewport renders the simplified scene with all
+relics present. Relic interactivity was exercised by real pointer events: hover sets
+the pointer cursor, and clicking the floppy, log, CRT and invader respectively
+navigated to the Archive, How It Works, the Chamber, and summoned the sigil (reading
+appeared) — all with zero page errors. Typecheck clean; **68 tests across 10 files** still green; production
+build succeeds with lazy 3D chunks (`SeanceTable` ≈ 124.9 kB, `textures` ≈ 870.4 kB,
+`Environment` ≈ 3.3 kB; main bundle ≈ 538.7 kB / 168.8 kB gzip). The 20-second
+[`seance-promo.mp4`](media/seance-promo.mp4) is a real screen recording of these
+implemented scenes (live WebGL + the actual ritual), not a mockup.
+
 ## Automated (reproducible)
 
 Run `npm test` and `npm run build`.
@@ -25,9 +100,9 @@ Run `npm test` and `npm run build`.
 | Production build | `vite build` | bundles app + fonts; copies Ruffle + samples into `dist/` |
 | License review | dependency scan | 160 packages, **no copyleft**; see `THIRD_PARTY.md` |
 
-**Result at last run:** 62 tests passing across 9 files on **both Node 20.19.0 and
-Node 22.22.3**; `tsc` clean; production build succeeds on both. CI runs the same
-three steps (typecheck · test · build) on Node 20 and 22.
+**Result at last run:** 68 tests passing across 10 files; `tsc` clean; production
+build succeeds. CI runs the same three steps (typecheck · test · build) on Node 20
+and 22. (The suite grew from 62/9 with the v1.1 hardening tests above.)
 
 ## Source-verified Ruffle integration (v0.8.0)
 

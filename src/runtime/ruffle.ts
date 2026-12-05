@@ -51,7 +51,7 @@ let rufflePromise: Promise<RuffleApi> | null = null;
 
 function loadRuffle(): Promise<RuffleApi> {
   if (rufflePromise) return rufflePromise;
-  rufflePromise = new Promise<RuffleApi>((resolve, reject) => {
+  const pending = new Promise<RuffleApi>((resolve, reject) => {
     const existing = window.RufflePlayer;
     if (existing && typeof existing.newest === "function") {
       resolve(existing);
@@ -73,7 +73,13 @@ function loadRuffle(): Promise<RuffleApi> {
     script.onerror = () => reject(new Error("Could not load the self-hosted Ruffle runtime."));
     document.head.appendChild(script);
   });
-  return rufflePromise;
+  rufflePromise = pending;
+  // Clear a failed load so a later manifestation can retry: a transient runtime
+  // script failure must not permanently disable playback until a full reload.
+  pending.catch(() => {
+    if (rufflePromise === pending) rufflePromise = null;
+  });
+  return pending;
 }
 
 function errMsg(e: unknown): string {

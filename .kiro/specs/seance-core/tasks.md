@@ -44,16 +44,21 @@ check is claimed as passed.
 - [x] 7.2 README, THIRD_PARTY.md, KIRO_USAGE.md, docs/VERIFICATION.md, docs/DEVPOST.md
 - [x] 7.3 CI for typecheck + Vitest + build on Node 20 and 22 (`.github/workflows/ci.yml`)
 
-## Release operations (owner — outside the codebase, not yet performed)
+## Release operations (owner — outside the codebase)
 
-These are operational/release steps, not development tasks. They are listed for
-the owner's convenience and are **not claimed as done**; see `docs/VERIFICATION.md`.
+These are operational/release steps, not development tasks. Completed items are
+marked; the remainder are optional owner checks in external services. See
+`docs/VERIFICATION.md` for the evidence.
 
-- Live-browser confirmation that *Spectral Sigil* visibly runs in Ruffle and the
-  AS3 sample's real AVM2 result (Ruffle is WASM; it cannot execute in Node/jsdom).
-- Live network-isolation spot check and visual/accessibility review in real browsers.
-- Public deployment of the frontend + proxy and a public-URL test.
-- Demo video (< 3:00) and Devpost submission (draft copy in `docs/DEVPOST.md`).
+- [x] Live-browser confirmation that *Spectral Sigil* visibly runs in Ruffle to a
+  **RESURRECTED** passport with zero page errors (headless Chromium, production build).
+- [x] Public deployment of the frontend + proxy — live on Railway at
+  `https://seance-production.up.railway.app`; `/api/health` and homepage verified.
+- [x] Demo video (< 3:00) — `docs/media/seance-demo.mp4` (2:00, narrated + captions)
+  and `docs/media/seance-promo.mp4` (0:20 cinematic tour).
+- [ ] Optional owner checks: cross-browser (Safari/Firefox) rendering, the AS3
+  sample's real AVM2 result, a live network-isolation spot check, and the Devpost
+  submission (draft copy in `docs/DEVPOST.md`).
 
 ## Future roadmap (out of v1 scope)
 - Kiro Crew app in a separate repo; a second legacy runtime after license review.

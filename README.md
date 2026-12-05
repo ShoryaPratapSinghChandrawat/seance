@@ -16,7 +16,7 @@ in your browser with **Ruffle**, and receive an honest **Preservation Passport**
 
 **Status: v1 feature-complete.** The analyzer, Ghost Agent, self-hosted Ruffle
 runtime, Preservation Passport and chamber UI are all implemented. Automated
-tests (62), type-check and the production build are green in CI. Live-browser
+tests (68), type-check and the production build are green in CI. Live-browser
 confirmation has passed on the production build — a sample runs to a **RESURRECTED**
 passport with zero page errors — and a narrated, captioned demo video is included.
 **Deployed live at [seance-production.up.railway.app](https://seance-production.up.railway.app)**
@@ -32,9 +32,10 @@ Everything a reviewer needs, one click away:
 | **[🌐 Live app](https://seance-production.up.railway.app)** | The deployed SÉANCE — open it and run a sample to a **RESURRECTED** passport |
 | **[📊 Pitch deck (PPTX)](docs/pitch/SEANCE.pptx)** | 13-slide presentation, 16:9 — problem, the ritual, features, real app screenshots, differentiators, roadmap |
 | **[🎬 App demo video (MP4)](docs/media/seance-demo.mp4)** | **2:00** screen-recorded walkthrough with voiceover + captions, ending at a real **RESURRECTED** passport |
+| **[✨ Cinematic promo (MP4)](docs/media/seance-promo.mp4)** | **0:20** real screen recording of the redesigned 3D experience — living hero, the Archive, and the full ritual to a **RESURRECTED** passport |
 | **[🎞️ Deck walkthrough video (MP4)](docs/pitch/SEANCE-demo.mp4)** | 2:48 video of the full pitch deck, slide by slide |
 | **[🚀 Deploy guide](docs/DEPLOY.md)** | One-click Railway / Render / Vercel instructions |
-| **[📝 Kiro write-up template](docs/KIRO_WRITEUP_TEMPLATE.md)** | Honest usage guidance for the submission write-up |
+| **[📝 Build write-up](docs/KIRO_WRITEUP.md)** | How SÉANCE was built — the real spec-driven process and provenance |
 
 <p align="center">
   <img src="docs/media/01-home.png" alt="SÉANCE — the preservation chamber" width="100%">
@@ -78,16 +79,32 @@ ending at a genuine **RESURRECTED** passport (zero page errors).
 Prefer slides? **[Pitch deck (PPTX)](docs/pitch/SEANCE.pptx)** ·
 **[Deck walkthrough video (2:48)](docs/pitch/SEANCE-demo.mp4)**.
 
-> **YouTube:** _add the public link here after uploading._ The GIF above is the
-> inline, auto-playing preview — GitHub renders GIFs inline but not repository
-> MP4 files, so the full video is linked above. Recording notes:
-> [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+**✨ Cinematic redesign tour — 0:20:**
+[`docs/media/seance-promo.mp4`](docs/media/seance-promo.mp4). A real screen
+recording of the redesigned experience: the living WebGL séance chamber, the
+Archive of original relics, and the full ritual ending at a genuine **RESURRECTED**
+passport. The screenshots below are captured from this same production build.
+
+> The GIF above is the inline, auto-playing preview — GitHub renders GIFs inline
+> but not repository MP4 files, so the full narrated video is linked above.
+> Recording notes: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## Tour — where to click, what it does
 
-**1 · Enter the chamber.** Click **Enter the chamber** (or **Summon a sample**).
-Drop a `.swf` onto the circle, click **Choose an artifact**, or pick one of the
-original samples. The bytes are read locally — never uploaded.
+The landing page is a living WebGL séance chamber: a floating obsidian table with a
+crystalline planchette, candlelight, and orbiting digital relics, over a
+particle-and-light atmosphere that reacts to pointer and scroll. The relics are
+interactive — hover to glow, click to act: the floppy opens **The Archive**, the
+resurrection log opens **How It Works**, the CRT enters the Chamber, and the spectral
+invader summons the Spectral Sigil. The glass navigation (**The Archive · How It
+Works · About · Enter the Séance**) jumps to real sections, and every relic action is
+also reachable by keyboard. On reduced-motion or low-capability devices the 3D
+simplifies to a static original sigil; everything stays fully functional.
+
+**1 · Enter the chamber.** Click **Enter the Séance** (or **Begin a Séance**).
+Drop a `.swf` onto the circle, click **Choose an artifact**, or pick a relic from
+**The Archive** — the six original samples with their honest outcome paths. The
+bytes are read locally — never uploaded.
 
 <p align="center"><img src="docs/media/02-dropzone.png" alt="The drop zone and original sample gallery" width="820"></p>
 
@@ -153,7 +170,7 @@ or Vercel (frontend) + Railway (backend). Step-by-step: [`docs/DEPLOY.md`](docs/
 Other scripts:
 
 ```sh
-npm test           # Vitest + fast-check (62 tests)
+npm test           # Vitest + fast-check (68 tests)
 npm run typecheck  # tsc --noEmit
 npm run samples    # regenerate the original sample artifacts
 ```
@@ -179,7 +196,10 @@ src/analyzer/   pure deterministic SWF inspection (header, RECT, tags, zlib/LZMA
 src/runtime/    RuntimePlugin contract + self-hosted Ruffle adapter (outcome detection)
 src/ghost/      Diagnosis schema, prompt builder, deterministic heuristic, client
 src/passport/   deterministic status evaluator + passport builder + JSON export
-src/ui/         React chamber: DropZone, Reading, Ghost, Stage, Passport, ambient art
+src/ui/         React chamber: DropZone, Reading, Ghost, Stage, Passport, plus a
+                cinematic presentation layer (lazy WebGL hero + atmosphere via
+                three/R3F, liquid-glass design system, motion with reduced-motion
+                and low-capability fallbacks)
 server/         minimal node:http Ghost proxy (validation, rate limit, timeout,
                 fallback) + static serving with a strict same-origin CSP
 samples/        original demo SWF fixtures + generators
@@ -221,7 +241,6 @@ and never executes anything. Uploaded files run only in the user's browser.
 See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the automated verification
 matrix and the live-browser confirmation on the production build. The app is
 deployed live at [seance-production.up.railway.app](https://seance-production.up.railway.app).
-Remaining owner release step: upload the demo video to YouTube.
 
 ## Status meanings
 

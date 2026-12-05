@@ -49,6 +49,8 @@ function parseDiagnosis(content: unknown): Diagnosis | null {
   }
 }
 
+const MAX_GHOST_RESPONSE_BYTES = 256 * 1024; // a diagnosis is small; cap provider responses
+
 export async function diagnose(
   report: ArtifactReport,
   cfg: GhostConfig,
@@ -86,6 +88,14 @@ export async function diagnose(
     });
     if (!res.ok) {
       return fallback(`The model service responded with status ${res.status}. Showing a deterministic reading.`);
+    }
+    // Defense-in-depth: a diagnosis is tiny. Refuse an unexpectedly large model
+    // response (by declared Content-Length) before buffering it, so a misbehaving
+    // provider cannot exhaust memory. Chunked responses stay bounded by the
+    // request timeout above.
+    const declaredLength = Number(res.headers?.get("content-length") ?? 0);
+    if (declaredLength > MAX_GHOST_RESPONSE_BYTES) {
+      return fallback("The model response was unexpectedly large. Showing a deterministic reading.");
     }
     const data = (await res.json()) as { choices?: Array<{ message?: { content?: unknown } }> };
     const content = data?.choices?.[0]?.message?.content;

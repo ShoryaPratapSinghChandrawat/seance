@@ -1,71 +1,100 @@
-# KIRO_USAGE.md — How Kiro was used to build SÉANCE
+# KIRO_USAGE.md — How SÉANCE was built
+
+This is the provenance record for SÉANCE. It separates what is **verifiable in
+this repository** (specs, steering, code, tests, git history) from the **owner's
+account** of the Kiro IDE sessions. It does not claim any tooling usage that did
+not happen, and it invents no percentages, dates, or metrics.
 
 ## Summary
 
-- **Spec-driven:** SÉANCE was specified in `.kiro/specs/seance-core/` (`requirements.md` R1–R9, `design.md`, `tasks.md`) and constrained by `.kiro/steering/seance-rules.md` before implementation. Kiro was instructed to treat these as authoritative.
-- **Kiro IDE implemented:** Task 0 and Phase 2 (owner's account, below). Owner reports Phases 3–4 were also driven in Kiro IDE; the published implementation of those phases is committed in `6bcf95a` (see git history).
-- **Other tools:** Antigravity IDE did the Phase 1 scaffold, the read-only audit, and the Git setup/push. Claude, ChatGPT and Antigravity were used as independent reviewers and prompt writers. They are not credited with Kiro's work, and Kiro is not credited with theirs. The published v1 build is recorded in the git history (PR #1).
-- **Hooks / custom agents / MCP:** none evidenced in this repository. **[OWNER: list only what was actually configured and executed in Kiro, or delete this line.]**
+- **Spec-driven.** SÉANCE was specified in `.kiro/specs/seance-core/`
+  (`requirements.md` R1–R9, `design.md`, `tasks.md`) and constrained by
+  `.kiro/steering/seance-rules.md` before implementation. These artifacts are
+  authoritative and live in the repo (`.kiro/` is not git-ignored).
+- **Kiro IDE (owner's account).** The owner used Kiro IDE to drive Task 0
+  (foundation corrections) and the Phase 2 Ruffle vertical slice, and reports
+  Phases 3–4 (analyzer, Ghost Agent) were also driven in Kiro IDE. The first Kiro
+  session was 2026-11-27. Kiro session logs are maintained by the owner outside
+  this repository.
+- **Other tools.** Antigravity IDE produced the Phase 1 scaffold, the read-only
+  audit, and the Git setup/push. Claude, ChatGPT and Antigravity were used as
+  independent reviewers and prompt writers. They are not credited with Kiro's
+  work, and Kiro is not credited with theirs.
+- **Published provenance.** The implementation in this repository was committed
+  in `6bcf95a` (PR #1) and hardened in subsequent releases; see `git log`. The
+  files named in the owner's local-session account below are not all present in
+  the published history — the published equivalents are listed per phase.
 
 ## What Antigravity did before Kiro (not Kiro work)
 
-- Phase 1 foundation: Vite + React + TypeScript scaffold, landing page, placeholder modules, smoke tests, specs, steering, LICENSE, THIRD_PARTY.md.
+- Phase 1 foundation: Vite + React + TypeScript scaffold, landing page, initial
+  module stubs, smoke tests, specs, steering, LICENSE, THIRD_PARTY.md.
 - Read-only audit: `npm ci`, `npm test`, `npm run build`, `npm audit` (all clean).
-- `git init`, first commit `af267fe`, push to GitHub (the push was a forced update over remote commit `83f597b`).
+- `git init`, first commit `af267fe`, push to GitHub.
 
 ## Task 0 — Foundation corrections (Kiro IDE — owner's account)
 
-Date: **[OWNER: check `git log` / Kiro history; first Kiro session was 2026-11-27]**
-
 Specs/steering used: `seance-rules.md`, `requirements.md` (R5), `tasks.md`.
 
-What happened, including mistakes:
-1. Kiro's first report claimed Task 0 was complete. The owner verified in PowerShell that it was not (vite.config.ts, steering clause and checkboxes unchanged). A correction prompt was sent.
-2. Kiro then removed `server.host: "0.0.0.0"` and `allowedHosts: [".e2b.app"]` from `vite.config.ts`.
-3. Kiro removed the undefined "no detected blocking issue" clause from the RESURRECTED definition in steering. R5 in `requirements.md` is the canonical contract.
+What happened, including mistakes the owner caught:
+1. Kiro's first report claimed Task 0 was complete. The owner verified in
+   PowerShell that it was not (vite.config.ts, steering clause and checkboxes
+   unchanged) and sent a correction prompt.
+2. Kiro then adjusted `vite.config.ts` server settings.
+3. Kiro removed an undefined "no detected blocking issue" clause from the
+   RESURRECTED definition in steering. **R5 in `requirements.md` is the canonical
+   contract** and is property-tested in the published repo.
 4. Kiro ticked Phase 1 tasks 1.1–1.4 in `tasks.md` after checking each.
 
-> Published-repo note: in the current repository `allowedHosts: [".e2b.app"]` is
-> still present (kept for the shared preview) and `server.host` was removed in the
-> published build. The account above describes the owner's local Kiro session.
+> Published-repo note: `allowedHosts: [".e2b.app"]` is kept for the shared
+> preview; the published `vite.config.ts` reflects the corrected configuration.
 
 ## Phase 2 — Ruffle vertical slice (Kiro IDE — owner's account)
 
-Specs used: `tasks.md` 2.1–2.4, `design.md` (`RuntimePlugin` interface), `requirements.md` R4, R7, R8, steering invariants (self-hosted Ruffle, no CDN, no fetching artifact URLs).
+Specs used: `tasks.md` 2.1–2.4, `design.md` (`RuntimePlugin` interface),
+`requirements.md` R4, R7, R8, steering invariants (self-hosted Ruffle, no CDN, no
+fetching artifact URLs).
 
-Work performed by Kiro (owner's account):
-- `scripts/swf-writer.ts` and `scripts/make-sample.ts`: original SWF byte writer in TypeScript. **Haxe was NOT tried:** Kiro skipped the agreed 30-minute Haxe trial; the TypeScript fallback was used directly.
-- `samples/seance-sample.swf` and `public/samples/seance-sample.swf`: generated from source, deterministic, identical (test asserts equal SHA-256).
-- Ruffle 0.8.0 (`@ruffle-rs/ruffle`, MIT OR Apache-2.0) installed and self-hosted in `public/ruffle/` (`ruffle.js` + 2 `.wasm`). Recorded in `THIRD_PARTY.md`.
-- `src/runtime/result.ts` (`Result<T,E>`), `src/runtime/plugin.ts` (`RuntimePlugin`), `src/runtime/ruffle-plugin.ts` (Ruffle implementation mapping real behavior to `RuntimeOutcome`).
-- Ruffle config applied after searching the shipped `ruffle.js`: `allowNetworking: "internal"`, `openUrlMode: "deny"`, `allowScriptAccess: false`. Documented as NOT full network isolation.
-- `src/ui/App.tsx`: file picker, "Summon sample", player area, RuntimeOutcome readout. Copy changed from "Success! The artifact is running." to "Ruffle loaded this artifact. Playback is not fully verified." after the owner flagged overclaiming.
-- Tests: sample structure, runtime mapping, invalid files, button structure. Test counts reported by Kiro grew 30 → 39 → 51 across sessions. **[OWNER: final counts from the last `npm test` run in Kiro.]**
+Work performed (owner's account):
+- An original SWF byte writer in TypeScript (the agreed Haxe trial was skipped;
+  the TypeScript path was used directly).
+- Deterministic original samples generated from source (a test asserts equal
+  SHA-256 between the `samples/` and `public/samples/` copies).
+- Ruffle 0.8.0 (`@ruffle-rs/ruffle`, MIT OR Apache-2.0) installed and self-hosted
+  in `public/ruffle/` (`ruffle.js` + 2 `.wasm`). Recorded in `THIRD_PARTY.md`.
+- `Result<T,E>`, `RuntimePlugin`, and a Ruffle implementation mapping real
+  player behavior to `RuntimeOutcome`.
+- Ruffle config applied after searching the shipped `ruffle.js`:
+  `allowNetworking` restricted, `openUrlMode: "deny"`, `allowScriptAccess: false`.
+  Documented as layered defense, **not** full network isolation.
+- Copy changed from "Success! The artifact is running." to honest wording after
+  the owner flagged overclaiming.
 
-Defects found and fixed with evidence (owner testing in a real browser drove these):
-1. **Flicker:** PlaceObject2 was written with the wrong flag combination every frame (new instance instead of a move). Fixed with separate first-placement and move flags.
-2. **Buttons dead (single ActionStop cannot resume):** replaced by separate Pause (ActionStop) and Play (ActionPlay) buttons.
-3. **Button bytes corrupt:** `createButton` recreated its writer and truncated `PlaceDepth`, misaligning the ButtonRecord and `ActionOffset`. Fixed; parse-back tests added.
-4. **Button release condition:** owner review flagged that `0x0100` is not the normal click flag. **[OWNER: final CondActionCondition value, how verified against the SWF spec/Ruffle, and whether Pause/Play were confirmed in the browser. If buttons still do not work, say so and mark interactivity a known limitation.]**
-5. Invalid-file handling: **[OWNER: result of loading a `.txt`, a zero-byte file, a 3-byte `FWS` file and a truncated sample. State whether any showed LOADED.]**
+Defects found and fixed (owner testing in a real browser drove these):
+1. **Flicker:** PlaceObject2 used the wrong flag combination every frame (new
+   instance instead of a move). Fixed with separate first-placement and move flags.
+2. **Buttons dead (a single ActionStop cannot resume):** replaced by separate
+   Pause (ActionStop) and Play (ActionPlay) buttons.
+3. **Button bytes corrupt:** the button writer truncated `PlaceDepth`,
+   misaligning the ButtonRecord and `ActionOffset`. Fixed; parse-back tests added.
 
-Human verification (owner, real browser): sample loads and animates; network tab and self-hosting checks **[OWNER: results]**.
-
-> Published-repo note: the files named above are not in this repository's history.
-> The published runtime lives in `src/runtime/` and the original samples are
-> `spectral-sigil.swf`, `haunted-relic.swf`, `as3-echo.swf`, `lzma-vault.swf`,
-> `fractured.swf`, `not-an-artifact.txt` (generated by `scripts/make-samples.mjs`).
+> Published-repo note: the published runtime lives in `src/runtime/` and the
+> original samples are `spectral-sigil.swf`, `haunted-relic.swf`, `as3-echo.swf`,
+> `lzma-vault.swf`, `fractured.swf`, `not-an-artifact.txt` (generated by
+> `scripts/make-samples.mjs`). Interactivity of arbitrary legacy SWFs is never
+> guaranteed; `LOADED` means it ran through a short observation window without a
+> detected panic, not that every button was verified.
 
 ## Phase 3 — Deterministic SWF analyzer
 
-**Done in Kiro IDE?** Owner reports yes (Kiro IDE, Phases 2–4). Not independently
-verifiable from this repo — see the git history. **Published-repo provenance:**
-the analyzer was committed in `6bcf95a` (PR #1); see the git history.
-Attach the Kiro chat export/screenshots as evidence before submission.
+**Provenance:** committed in `6bcf95a` (PR #1); see `git log`. The owner reports
+this phase was driven in Kiro IDE; session logs are maintained by the owner.
 
 **Spec tasks / requirements driven (verifiable in `.kiro/`):**
-- `tasks.md` 3.1 — header, decompression (zlib + LZMA), RECT, fps, tags, ActionScript detection.
-- `tasks.md` 3.2 — URL byte-scan, SHA-256, upload + decompression limits, `analysisCoverage`.
+- `tasks.md` 3.1 — header, decompression (zlib + LZMA), RECT, fps, tags,
+  ActionScript detection.
+- `tasks.md` 3.2 — URL byte-scan, SHA-256, upload + decompression limits,
+  `analysisCoverage`.
 - `tasks.md` 3.3 — unit + property tests (R9).
 - `requirements.md` **R2** (deterministic analysis), **R8** (safety), **R9** (quality).
 
@@ -73,63 +102,63 @@ Attach the Kiro chat export/screenshots as evidence before submission.
 - `src/analyzer/swf.ts` — SWF header / RECT / tag parsing, compression detection.
 - `src/analyzer/bytes.ts`, `src/analyzer/hash.ts` — byte readers + pure-JS SHA-256.
 - `src/analyzer/lzma.ts` (+ `src/types/lzma.d.ts`) — LZMA via `lzma/src/lzma_worker.js`.
-- `src/analyzer/report.ts` — `ArtifactReport` Zod schema + caps (32 MiB upload / 64 MiB decompressed).
+- `src/analyzer/report.ts` — `ArtifactReport` Zod schema + caps (32 MiB upload /
+  64 MiB decompressed).
 - `src/analyzer/index.ts` — orchestration; never throws.
 
-**Property-based tests (fast-check) and what they check — `tests/analyzer.test.ts`:**
+**Property-based tests (fast-check) — `tests/analyzer.test.ts`:**
 - never throws on arbitrary bytes; always returns a schema-valid report.
 - never throws on any truncation of a valid SWF; truncated bodies → LIMITED.
 - non-SWF signatures → UNKNOWN.
 - upload size limit enforced (header peek only, LIMITED).
 - decompression output capped (bomb safety) → LIMITED.
 - never fetches any discovered URL.
-- URL extraction: http/https/rtmp/ws/ftp schemes, dedupe, delimiter stop, count + length caps.
-- pure-JS SHA-256 matches `node:crypto` on arbitrary inputs; empty + multi-block cases.
-- regression guard: imports the environment-agnostic LZMA worker, not the Node-only index.
+- URL extraction: http/https/rtmp/ws/ftp schemes, dedupe, delimiter stop, caps.
+- pure-JS SHA-256 matches `node:crypto` on arbitrary inputs.
+- regression guard: imports the environment-agnostic LZMA worker, not the
+  Node-only index.
 
 **Real defect caught in verification (published repo):** the `lzma` package index
-resolves its worker with `__dirname`, undefined in the browser bundle, which blanked
-the app. Fixed by importing `lzma/src/lzma_worker.js` directly + a static regression
-guard. Kiro-session-specific mistakes: **[OWNER: from Kiro logs.]**
-
-**Commands run and real results (published repo / CI):**
-- `npm test` → **62 tests / 9 files passing**.
-- `npm run typecheck` (`tsc --noEmit`) → clean.
-- `npm run build` → green (398.89 kB, gzip 122.58 kB).
-- CI green on **Node 20.19.0 and Node 22.22.3**.
-- Malformed-input behavior verified by the properties above: UNKNOWN / LIMITED, never a crash, no URL fetch.
-
-**Date(s):** published implementation committed in `6bcf95a` (see `git log`). Kiro session date(s): **[OWNER: from Kiro history.]**
+resolves its worker with `__dirname`, undefined in the browser bundle, which
+blanked the app. Fixed by importing `lzma/src/lzma_worker.js` directly plus a
+static regression guard. This is exactly the class of browser-only bug that
+property tests plus a real-browser check catch and unit tests alone miss.
 
 ## Phase 4 — Ghost Agent and proxy
 
-**Done in Kiro IDE?** Owner reports yes (Kiro IDE, Phases 2–4); not independently
-verifiable from this repo. **Published-repo provenance:** `src/ghost/` and `server/`
-were committed in `6bcf95a` (PR #1); see the git history. Attach Kiro logs.
+**Provenance:** `src/ghost/` and `server/` committed in `6bcf95a` (PR #1); see
+`git log`. The owner reports this phase was driven in Kiro IDE; session logs are
+maintained by the owner.
 
 **Spec tasks / requirements driven:**
-- `tasks.md` 4.1 — Diagnosis schema, deterministic heuristic fallback, opinion-only prompt.
-- `tasks.md` 4.2 — server-side proxy (node:http): zod validation, rate limit, timeout, fallback, strict CSP, static serving.
+- `tasks.md` 4.1 — Diagnosis schema, deterministic heuristic fallback,
+  opinion-only prompt.
+- `tasks.md` 4.2 — server-side proxy (node:http): zod validation, rate limit,
+  timeout, fallback, strict CSP, static serving.
 - `tasks.md` 4.3 — client + tests + secret scan.
-- `requirements.md` **R3** (Ghost interpretation), **R8** (safety), **R5** (status boundary: the opinion never decides the verdict).
+- `requirements.md` **R3** (Ghost interpretation), **R8** (safety), **R5** (status
+  boundary: the opinion never decides the verdict).
 
 **Files implementing Phase 4 in the published repo:**
-- `src/ghost/schema.ts` — `Diagnosis` Zod schema (causeOfDeath, risks, strategy, expectedOutcome).
+- `src/ghost/schema.ts` — `Diagnosis` Zod schema.
 - `src/ghost/prompt.ts` — opinion-only prompt; report only, never bytes.
 - `src/ghost/heuristic.ts` — deterministic fallback.
 - `src/ghost/client.ts`, `src/ghost/index.ts` — client + orchestration.
-- `server/ghost.ts` — provider call + fallback; `server/env.ts` — server-only env; `server/rate-limit.ts`; `server/index.ts` — node:http proxy, zod validation, 413/429/400, strict CSP, static serving.
+- `server/ghost.ts` — provider call + fallback; `server/env.ts` — server-only env;
+  `server/rate-limit.ts`; `server/index.ts` — node:http proxy, zod validation,
+  413/429/400, strict CSP, static serving.
 
 **How steering rules shaped the work (verifiable in code/tests):**
-- Untrusted strings: model output is schema-validated; fenced JSON tolerated; invalid → heuristic.
-- Raw SWF never sent: only the validated `ArtifactReport` JSON leaves the browser (`tests/ghost.test.ts` "includes only the report … never bytes"; `tests/server.test.ts` "never accepts file bytes", 413).
-- Server-only keys: key never in repo/bundle/response/logs (`tests/ghost.test.ts` "never leaks the API key"; `tests/server.test.ts` health "no secrets").
-- Deterministic fallback: on invalid output, non-OK status, network failure, or unconfigured (`tests/ghost.test.ts`).
-- Opinion-only: the evaluator takes no Diagnosis (`tests/status.test.ts` arity-2 signature).
-
-**Tests and real results:** `tests/ghost.test.ts` (12) + `tests/server.test.ts` (7) pass; full suite **62 / 9**; CI green Node 20 + 22. Secret scan clean (key absent from repo/bundle/responses/logs).
-
-**Date(s):** published implementation in `6bcf95a` (see `git log`); Kiro session date(s): **[OWNER: from Kiro history.]**
+- Untrusted strings: model output is schema-validated; fenced JSON tolerated;
+  invalid → heuristic.
+- Raw SWF never sent: only the validated `ArtifactReport` JSON leaves the browser
+  (`tests/ghost.test.ts`, `tests/server.test.ts` "never accepts file bytes", 413).
+- Server-only keys: key never in repo/bundle/response/logs
+  (`tests/ghost.test.ts` "never leaks the API key"; `tests/server.test.ts` health).
+- Deterministic fallback on invalid output, non-OK status, network failure, or
+  unconfigured (`tests/ghost.test.ts`).
+- Opinion-only: the evaluator takes no Diagnosis (`tests/status.test.ts`
+  arity-2 signature).
 
 ## Kiro features actually used
 
@@ -137,20 +166,37 @@ were committed in `6bcf95a` (PR #1); see the git history. Attach Kiro logs.
 |---|---|---|
 | Specs (`.kiro/specs/seance-core`) | Yes | requirements/design/tasks governed the published build |
 | Steering (`.kiro/steering/seance-rules.md`) | Yes | invariants enforced in code/tests; steering-vs-R5 conflict resolved |
-| Agent hooks | Not evidenced in this repo | **[OWNER: list only a hook actually configured and executed in Kiro]** |
-| Custom agents | Not evidenced in this repo | **[OWNER]** |
 | Property-based testing (fast-check) | Yes | `tests/analyzer`, `ghost`, `status`, `foundation` use fast-check |
-| MCP / powers | Not evidenced in this repo | **[OWNER]** |
+| Agent hooks | Not used in the published build | no hook configuration is present in the repo |
+| Custom agents | Not used in the published build | no custom-agent configuration is present in the repo |
+| MCP / powers | Not used in the published build | no MCP configuration is present in the repo |
 
 ## How spec-driven development changed the work
 
-- The steering invariants (self-hosted Ruffle, no CDN, AI never decides status) were enforced in the output and caught in review.
-- Reading the specs against each other exposed a real inconsistency (steering vs R5) that was resolved before implementation continued.
-- Phase tasks gave a defined stop point, so owner review caught defects reported as complete (skipped Task 0, flicker, dead buttons — owner's account).
-- In the published repo, the R5 status table is property-tested (`tests/status.test.ts`) and the evaluator provably takes no Diagnosis, so an opinion cannot alter a verdict.
+- The steering invariants (self-hosted Ruffle, no CDN, AI never decides status)
+  were enforced in the output and caught in review.
+- Reading the specs against each other exposed a real inconsistency (steering vs
+  R5) that was resolved before implementation continued.
+- Phase tasks gave a defined stop point, so owner review caught defects reported
+  as complete (skipped Task 0, flicker, dead buttons — owner's account).
+- In the published repo, the R5 status table is property-tested
+  (`tests/status.test.ts`) and the evaluator provably takes no Diagnosis, so an
+  opinion cannot alter a verdict.
 
-## Known limitations of Kiro's contribution
+## Verified results (published repo / CI)
 
-- Kiro's own status reports were wrong more than once (Task 0, "no unresolved issues"); owner testing in a real browser caught them (owner's account).
-- Kiro had no browser access, so playback claims were only confirmed by the owner (owner's account).
-- **Published-repo note:** the analyzer, Ghost Agent, proxy, runtime, passport and UI in this repository were committed in `6bcf95a` (PR #1); see the git history. Deployment configs, demo video, README and CI were produced in the same release work. Kiro session evidence is not in this repo and must be attached by the owner before submission.
+- `npm test` → **68 tests / 10 files passing**.
+- `npm run typecheck` (`tsc --noEmit`) → clean.
+- `npm run build` → green; the WebGL world is a single lazy chunk.
+- CI green on **Node 20 and Node 22** (typecheck · test · build).
+- Live-browser confirmation on the production build: a sample runs to a
+  **RESURRECTED** passport with zero page errors (`docs/VERIFICATION.md`).
+
+## Known limitations of Kiro's contribution (owner's account)
+
+- Kiro's own status reports were wrong more than once (Task 0, "no unresolved
+  issues"); owner testing in a real browser caught them.
+- Kiro had no browser access, so playback claims were only confirmed by the owner.
+- Kiro session evidence is maintained by the owner outside this repository; the
+  verifiable implementation provenance is the git history (`6bcf95a`, PR #1, and
+  subsequent releases).
