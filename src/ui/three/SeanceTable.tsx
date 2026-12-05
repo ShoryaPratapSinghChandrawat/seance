@@ -1,17 +1,33 @@
-import { useMemo, useRef, type ReactNode } from "react";
+import { useMemo, useRef, useState, useEffect, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
-import { runeRing, crtScreen, codeWindow, invaderSprite, floppyLabel } from "./textures";
+import { runeRing, crtScreen, codeWindow, invaderSprite, floppyLabel, particleSprite } from "./textures";
 import { SAMPLES } from "../../samples";
 
 /**
  * The visual signature of SÉANCE: a floating obsidian-and-glass séance table with
- * an engraved alphabet ring, a crystalline planchette, and forgotten digital
- * relics (floppy disks, a CRT terminal, a resurrection log, a spectral invader)
- * orbiting in violet energy. Procedural geometry + canvas textures; bloom for the
- * cinematic glow. No external assets.
+ * an engraved alphabet ring, a crystalline planchette, candlelight, and forgotten
+ * digital relics (floppy, CRT, resurrection log, spectral invader) orbiting in
+ * violet energy. Relics glow on hover and click through to real sections/actions.
+ * Procedural geometry + canvas textures; bloom for the cinematic glow. No assets.
  */
+
+export interface TableActions {
+  onArchive: () => void;
+  onChamber: () => void;
+  onHow: () => void;
+  onSummon: () => void;
+}
+
+function usePointerCursor(active: boolean) {
+  useEffect(() => {
+    if (active) document.body.style.cursor = "pointer";
+    return () => {
+      if (active) document.body.style.cursor = "";
+    };
+  }, [active]);
+}
 
 function glassProps(quality: "high" | "low") {
   if (quality === "low") {
@@ -67,12 +83,13 @@ function Table({ quality }: { quality: "high" | "low" }) {
   );
 }
 
-function Planchette({ quality }: { quality: "high" | "low" }) {
+function Planchette({ quality, onChamber }: { quality: "high" | "low"; onChamber?: () => void }) {
   const ref = useRef<THREE.Group>(null);
+  const [hovered, setHovered] = useState(false);
+  usePointerCursor(hovered && !!onChamber);
   const geo = useMemo(() => {
     const s = new THREE.Shape();
     const r = 0.95;
-    // rounded triangle
     const pts: [number, number][] = [];
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * Math.PI * 2 - Math.PI / 2;
@@ -100,11 +117,19 @@ function Planchette({ quality }: { quality: "high" | "low" }) {
     g.position.y = 0.55 + Math.sin(t * 0.9) * 0.08;
     g.rotation.z = Math.sin(t * 0.3) * 0.25;
     g.rotation.x = -0.5 + Math.sin(t * 0.5) * 0.05;
+    const target = hovered ? 1.1 : 1;
+    g.scale.x += (target - g.scale.x) * 0.12;
+    g.scale.y = g.scale.z = g.scale.x;
   });
   return (
-    <group ref={ref}>
+    <group
+      ref={ref}
+      onClick={onChamber ? (e) => { e.stopPropagation(); onChamber(); } : undefined}
+      onPointerOver={onChamber ? (e) => { e.stopPropagation(); setHovered(true); } : undefined}
+      onPointerOut={onChamber ? () => setHovered(false) : undefined}
+    >
       <mesh geometry={geo}>
-        <meshPhysicalMaterial {...glassProps(quality)} emissive="#698CFF" emissiveIntensity={0.25} />
+        <meshPhysicalMaterial {...glassProps(quality)} emissive="#698CFF" emissiveIntensity={hovered ? 0.7 : 0.25} />
       </mesh>
     </group>
   );
@@ -132,17 +157,51 @@ function EnergyRings() {
   );
 }
 
+/** A flickering candle flame beside the table — the Victorian séance dressing. */
+function Candle({ position }: { position: [number, number, number] }) {
+  const flame = useRef<THREE.Sprite>(null);
+  const glow = useMemo(() => particleSprite(), []);
+  const seed = useMemo(() => Math.random() * 10, []);
+  useFrame((state) => {
+    const s = flame.current;
+    if (!s) return;
+    const t = state.clock.elapsedTime * 8 + seed;
+    const f = 0.85 + Math.sin(t) * 0.12 + Math.sin(t * 2.3) * 0.06;
+    s.scale.set(0.3 * f, 0.46 * f, 1);
+  });
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.1, 0]}>
+        <cylinderGeometry args={[0.05, 0.065, 0.34, 12]} />
+        <meshStandardMaterial color="#d8c9a8" roughness={0.7} />
+      </mesh>
+      <sprite ref={flame} position={[0, 0.36, 0]}>
+        <spriteMaterial map={glow} color="#ffb347" transparent blending={THREE.AdditiveBlending} depthWrite={false} />
+      </sprite>
+      <pointLight position={[0, 0.42, 0]} intensity={2.4} color="#E5B47B" distance={2.6} />
+    </group>
+  );
+}
+
 function FloatGroup({
   position,
   speed = 1.4,
   floatIntensity = 1,
   rotationIntensity = 0.4,
+  hovered = false,
+  onClick,
+  onOver,
+  onOut,
   children,
 }: {
   position: [number, number, number];
   speed?: number;
   floatIntensity?: number;
   rotationIntensity?: number;
+  hovered?: boolean;
+  onClick?: () => void;
+  onOver?: () => void;
+  onOut?: () => void;
   children: ReactNode;
 }) {
   const ref = useRef<THREE.Group>(null);
@@ -154,48 +213,67 @@ function FloatGroup({
     g.position.y = position[1] + Math.sin(t) * 0.16 * floatIntensity;
     g.rotation.x = Math.sin(t * 0.8) * 0.12 * rotationIntensity;
     g.rotation.y = Math.cos(t * 0.6) * 0.18 * rotationIntensity;
+    const target = hovered ? 1.12 : 1;
+    g.scale.x += (target - g.scale.x) * 0.12;
+    g.scale.y = g.scale.z = g.scale.x;
   });
   return (
-    <group ref={ref} position={position}>
+    <group
+      ref={ref}
+      position={position}
+      onClick={onClick ? (e) => { e.stopPropagation(); onClick(); } : undefined}
+      onPointerOver={onOver ? (e) => { e.stopPropagation(); onOver(); } : undefined}
+      onPointerOut={onOut ? () => onOut() : undefined}
+    >
       {children}
     </group>
   );
 }
 
-function Relics({ quality }: { quality: "high" | "low" }) {
+function Relics({ quality, actions }: { quality: "high" | "low"; actions?: TableActions }) {
   const crt = useMemo(() => crtScreen(), []);
   const code = useMemo(() => codeWindow(SAMPLES.length), []);
   const invader = useMemo(() => invaderSprite(), []);
   const label = useMemo(() => floppyLabel(), []);
+  const [hovered, setHovered] = useState<string | null>(null);
+  usePointerCursor(hovered !== null);
   const speed = quality === "low" ? 0 : 1.2;
+  const bind = (id: string, fn?: () => void) => ({
+    hovered: hovered === id,
+    onClick: fn,
+    onOver: () => setHovered(id),
+    onOut: () => setHovered((h) => (h === id ? null : h)),
+  });
   return (
     <group>
-      {/* CRT terminal */}
-      <FloatGroup speed={speed} rotationIntensity={0.4} floatIntensity={0.8} position={[2.0, 1.0, 0.6]}>
+      {/* CRT terminal → enter the chamber */}
+      <FloatGroup speed={speed} rotationIntensity={0.4} floatIntensity={0.8} position={[2.0, 1.0, 0.6]} {...bind("crt", actions?.onChamber)}>
         <group rotation={[0, -0.5, 0]}>
           <mesh>
             <boxGeometry args={[1.15, 0.95, 0.9]} />
-            <meshStandardMaterial color="#241f33" metalness={0.5} roughness={0.5} emissive="#1a1726" emissiveIntensity={0.4} />
+            <meshStandardMaterial color="#241f33" metalness={0.5} roughness={0.5} emissive="#1a1726" emissiveIntensity={hovered === "crt" ? 0.9 : 0.4} />
           </mesh>
           <mesh position={[0, 0.05, 0.46]}>
             <planeGeometry args={[0.86, 0.66]} />
             <meshBasicMaterial map={crt} toneMapped={false} />
           </mesh>
         </group>
+        {hovered === "crt" && <pointLight position={[0, 0, 1]} intensity={7} color="#76E6F2" distance={3} />}
       </FloatGroup>
-      {/* resurrection log window */}
-      <FloatGroup speed={speed} rotationIntensity={0.3} floatIntensity={1} position={[-1.55, 0.95, 0.7]}>
+      {/* resurrection log → how it works */}
+      <FloatGroup speed={speed} rotationIntensity={0.3} floatIntensity={1} position={[-1.55, 0.95, 0.7]} {...bind("log", actions?.onHow)}>
         <mesh rotation={[0, 0.45, 0]}>
           <planeGeometry args={[1.55, 1.03]} />
           <meshBasicMaterial map={code} transparent toneMapped={false} side={THREE.DoubleSide} />
         </mesh>
+        {hovered === "log" && <pointLight position={[0, 0, 0.6]} intensity={6} color="#9B70FF" distance={3} />}
       </FloatGroup>
-      {/* floppy disk */}
-      <FloatGroup speed={speed} rotationIntensity={0.6} floatIntensity={1.1} position={[-1.35, 2.05, 0.5]}>
+      {/* floppy disk → the archive */}
+      <FloatGroup speed={speed} rotationIntensity={0.6} floatIntensity={1.1} position={[-1.35, 2.05, 0.5]} {...bind("floppy", actions?.onArchive)}>
         <group rotation={[0.3, 0.4, 0.2]}>
           <mesh>
             <boxGeometry args={[1.0, 1.0, 0.07]} />
-            <meshStandardMaterial color="#322a4d" metalness={0.3} roughness={0.5} emissive="#3a2a66" emissiveIntensity={0.5} />
+            <meshStandardMaterial color="#322a4d" metalness={0.3} roughness={0.5} emissive="#3a2a66" emissiveIntensity={hovered === "floppy" ? 1 : 0.5} />
           </mesh>
           <mesh position={[0, -0.12, 0.05]}>
             <planeGeometry args={[0.66, 0.5]} />
@@ -206,19 +284,21 @@ function Relics({ quality }: { quality: "high" | "low" }) {
             <meshStandardMaterial color="#C7C6D8" metalness={0.8} roughness={0.3} />
           </mesh>
         </group>
+        {hovered === "floppy" && <pointLight position={[0, 0, 0.6]} intensity={6} color="#9B70FF" distance={3} />}
       </FloatGroup>
-      {/* spectral invader */}
-      <FloatGroup speed={speed} rotationIntensity={0.2} floatIntensity={1.3} position={[1.5, 2.15, 0.7]}>
+      {/* spectral invader → summon the sigil */}
+      <FloatGroup speed={speed} rotationIntensity={0.2} floatIntensity={1.3} position={[1.5, 2.15, 0.7]} {...bind("invader", actions?.onSummon)}>
         <mesh>
           <planeGeometry args={[1.0, 0.73]} />
           <meshBasicMaterial map={invader} transparent toneMapped={false} side={THREE.DoubleSide} />
         </mesh>
+        {hovered === "invader" && <pointLight position={[0, 0, 0.6]} intensity={7} color="#76E6F2" distance={3} />}
       </FloatGroup>
     </group>
   );
 }
 
-function Rig() {
+function Rig({ actions }: { actions?: TableActions }) {
   const ref = useRef<THREE.Group>(null);
   useFrame((state) => {
     const g = ref.current;
@@ -231,14 +311,16 @@ function Rig() {
   return (
     <group ref={ref}>
       <Table quality="high" />
-      <Planchette quality="high" />
+      <Planchette quality="high" onChamber={actions?.onChamber} />
       <EnergyRings />
-      <Relics quality="high" />
+      <Relics quality="high" actions={actions} />
+      <Candle position={[-2.75, -0.62, 1.5]} />
+      <Candle position={[2.75, -0.62, 1.5]} />
     </group>
   );
 }
 
-export default function SeanceTable({ quality = "high" }: { quality?: "high" | "low" }) {
+export default function SeanceTable({ quality = "high", actions }: { quality?: "high" | "low"; actions?: TableActions }) {
   return (
     <Canvas
       className="webgl-canvas"
@@ -254,12 +336,14 @@ export default function SeanceTable({ quality = "high" }: { quality?: "high" | "
       {quality === "low" ? (
         <group>
           <Table quality="low" />
-          <Planchette quality="low" />
+          <Planchette quality="low" onChamber={actions?.onChamber} />
           <EnergyRings />
-          <Relics quality="low" />
+          <Relics quality="low" actions={actions} />
+          <Candle position={[-2.75, -0.62, 1.5]} />
+          <Candle position={[2.75, -0.62, 1.5]} />
         </group>
       ) : (
-        <Rig />
+        <Rig actions={actions} />
       )}
       {quality !== "low" && (
         <EffectComposer>

@@ -493,7 +493,9 @@ main { display: block; }
 .gm-next { margin-top: 8px; color: var(--silver) !important; }
 
 /* ---------- How it works ---------- */
-.pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 30px; }
+.pipeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 30px; }
+.pipe-track { position: absolute; top: -14px; left: 2%; right: 2%; height: 2px; background: rgba(155, 112, 255, 0.14); border-radius: 2px; overflow: hidden; }
+.pipe-track-fill { height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #9B70FF, #76E6F2); box-shadow: 0 0 12px rgba(155, 112, 255, 0.7); }
 .pipe-node { position: relative; border-radius: var(--radius); border: 1px solid rgba(155, 112, 255, 0.2); background: var(--glass-bg); backdrop-filter: blur(12px); padding: 24px 22px; }
 .pipe-num { font-family: var(--mono); font-size: 13px; color: var(--cyan); letter-spacing: 0.2em; }
 .pipe-node h3 { font-family: var(--serif); font-size: 24px; color: var(--cream); margin: 10px 0 8px; }

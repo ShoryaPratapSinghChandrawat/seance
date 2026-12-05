@@ -5,7 +5,7 @@ import { consultGhost, type GhostResponse } from "../ghost/index";
 import { buildPassport, serializePassport, type PreservationPassport } from "../passport/index";
 import type { RuntimeOutcome } from "../passport/status";
 import { rufflePlugin, RUFFLE_VERSION, type RuntimeHandle } from "../runtime/index";
-import { loadSampleBytes, type SampleDef } from "../samples";
+import { loadSampleBytes, SAMPLES, type SampleDef } from "../samples";
 import Background from "./components/Background";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -100,6 +100,9 @@ export default function App() {
   const scrollToArchive = () => {
     document.getElementById("archive")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+  const scrollToHow = () => {
+    document.getElementById("how")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const makePassport = useCallback((outcome: RuntimeOutcome, attempted: boolean): PreservationPassport | null => {
     const s = stateRef.current;
@@ -141,6 +144,11 @@ export default function App() {
   const summonSample = useCallback((s: SampleDef) => {
     void examine(s.file, () => loadSampleBytes(s.file));
   }, [examine]);
+
+  const summonSigil = useCallback(() => {
+    const sigil = SAMPLES.find((s) => s.id === "sigil");
+    if (sigil) summonSample(sigil);
+  }, [summonSample]);
 
   const consult = useCallback(async () => {
     const s = stateRef.current;
@@ -232,7 +240,7 @@ export default function App() {
       <Nav onEnter={scrollToChamber} />
 
       <main>
-        <Hero onBegin={scrollToChamber} onExplore={scrollToArchive} />
+        <Hero onBegin={scrollToChamber} onExplore={scrollToArchive} onHow={scrollToHow} onSummon={summonSigil} />
 
         <Archive onSample={summonSample} busy={state.phase === "analyzing"} />
 

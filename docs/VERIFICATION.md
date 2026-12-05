@@ -44,11 +44,20 @@ all ritual semantics are untouched; the six original samples and their measured
 outcomes are unchanged. What changed is how the app is staged:
 
 - **Living WebGL atmosphere.** A lazy-loaded particle/volumetric-light environment
-  behind the whole page, plus a hero séance table (obsidian pedestal, engraved rune
-  ring, crystalline planchette, energy rings) with four floating digital relics —
-  floppy disk, CRT terminal, resurrection log, spectral invader. All geometry and
-  textures are procedural (no external assets); the log's artifact count is derived
-  from the real sample manifest, never an invented statistic.
+  behind the whole page that reacts to both pointer and page scroll, plus a hero
+  séance table (obsidian pedestal, engraved rune ring, crystalline planchette, energy
+  rings, flickering candlelight) with four floating digital relics — floppy disk, CRT
+  terminal, resurrection log, spectral invader. All geometry and textures are
+  procedural (no external assets); the log's artifact count is derived from the real
+  sample manifest, never an invented statistic.
+- **Interactive relics → real actions.** Each relic glows on hover (emissive boost +
+  scale + pointer cursor) and clicks through to a real destination: floppy → the
+  Archive, resurrection log → How It Works, CRT → the Chamber, spectral invader →
+  summons the Spectral Sigil sample; the planchette also opens the Chamber. These are
+  pointer enhancements — every action is equally reachable via keyboard-accessible
+  nav links, hero CTAs and Archive cards (the canvas is `aria-hidden`).
+- **Scroll-driven How It Works.** The four movements reveal on scroll with a progress
+  line that draws across the pipeline as the section advances (`useScroll`).
 - **Capability-gated rendering.** `useCapability` honors `prefers-reduced-motion`
   (static original SVG sigil instead of WebGL), simplifies to a static low-quality
   scene on small/low-core devices, and falls back to the SVG sigil when WebGL is
@@ -63,9 +72,12 @@ outcomes are unchanged. What changed is how the app is staged:
 active; the full ritual driven through the real UI (summon Spectral Sigil → reading
 → consult → manifest) ends at a genuine **RESURRECTED** passport with **zero
 console/page/CSP errors**; the mobile viewport renders the simplified scene with all
-relics present. Typecheck clean; **68 tests across 10 files** still green; production
-build succeeds with lazy 3D chunks (`SeanceTable` ≈ 122.7 kB, `textures` ≈ 870.4 kB,
-`Environment` ≈ 2.8 kB; main bundle ≈ 529.5 kB / 165.5 kB gzip). The 20-second
+relics present. Relic interactivity was exercised by real pointer events: hover sets
+the pointer cursor, and clicking the floppy, log, CRT and invader respectively
+navigated to the Archive, How It Works, the Chamber, and summoned the sigil (reading
+appeared) — all with zero page errors. Typecheck clean; **68 tests across 10 files** still green; production
+build succeeds with lazy 3D chunks (`SeanceTable` ≈ 124.9 kB, `textures` ≈ 870.4 kB,
+`Environment` ≈ 3.3 kB; main bundle ≈ 538.7 kB / 168.8 kB gzip). The 20-second
 [`seance-promo.mp4`](media/seance-promo.mp4) is a real screen recording of these
 implemented scenes (live WebGL + the actual ritual), not a mockup.
 

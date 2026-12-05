@@ -93,10 +93,14 @@ passport. The screenshots below are captured from this same production build.
 ## Tour — where to click, what it does
 
 The landing page is a living WebGL séance chamber: a floating obsidian table with a
-crystalline planchette and orbiting digital relics, over a particle-and-light
-atmosphere. The glass navigation (**The Archive · How It Works · About · Enter the
-Séance**) jumps to real sections. On reduced-motion or low-capability devices the
-3D simplifies to a static original sigil; everything stays fully functional.
+crystalline planchette, candlelight, and orbiting digital relics, over a
+particle-and-light atmosphere that reacts to pointer and scroll. The relics are
+interactive — hover to glow, click to act: the floppy opens **The Archive**, the
+resurrection log opens **How It Works**, the CRT enters the Chamber, and the spectral
+invader summons the Spectral Sigil. The glass navigation (**The Archive · How It
+Works · About · Enter the Séance**) jumps to real sections, and every relic action is
+also reachable by keyboard. On reduced-motion or low-capability devices the 3D
+simplifies to a static original sigil; everything stays fully functional.
 
 **1 · Enter the chamber.** Click **Enter the Séance** (or **Begin a Séance**).
 Drop a `.swf` onto the circle, click **Choose an artifact**, or pick a relic from

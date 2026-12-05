@@ -19,11 +19,14 @@ const word = {
 interface Props {
   onBegin: () => void;
   onExplore: () => void;
+  onHow: () => void;
+  onSummon: () => void;
 }
 
-export default function Hero({ onBegin, onExplore }: Props) {
+export default function Hero({ onBegin, onExplore, onHow, onSummon }: Props) {
   const { reduced, low, webgl } = useCapability();
   const show3D = webgl && !reduced;
+  const actions = { onArchive: onExplore, onChamber: onBegin, onHow, onSummon };
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
@@ -91,7 +94,7 @@ export default function Hero({ onBegin, onExplore }: Props) {
         <div className="hero-stage-glow" />
         {show3D ? (
           <Suspense fallback={<SigilFallback />}>
-            <SeanceTable quality={low ? "low" : "high"} />
+            <SeanceTable quality={low ? "low" : "high"} actions={actions} />
           </Suspense>
         ) : (
           <SigilFallback />

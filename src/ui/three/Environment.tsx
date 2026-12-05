@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { particleSprite } from "./textures";
@@ -6,8 +6,28 @@ import { particleSprite } from "./textures";
 /**
  * The living digital archive: a continuous WebGL environment of drifting
  * spectral particles, volumetric light beams and atmospheric fog that responds
- * subtly to the pointer. Rendered behind the whole page. All procedural.
+ * subtly to both the pointer and page scroll. Rendered behind the whole page.
+ * All procedural.
  */
+
+/** Normalized page scroll (0..1), updated passively; read inside the frame loop. */
+function useScrollProgress() {
+  const ref = useRef(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      ref.current = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+  return ref;
+}
 
 const PALETTE = [
   new THREE.Color("#9B70FF"),
@@ -16,7 +36,7 @@ const PALETTE = [
   new THREE.Color("#C7C6D8"),
 ];
 
-function Particles({ count }: { count: number }) {
+function Particles({ count, scroll }: { count: number; scroll: { current: number } }) {
   const ref = useRef<THREE.Points>(null);
   const sprite = useMemo(() => particleSprite(), []);
   const { positions, colors, speeds } = useMemo(() => {
@@ -41,13 +61,15 @@ function Particles({ count }: { count: number }) {
     if (!p) return;
     const arr = p.geometry.attributes.position.array as Float32Array;
     const t = state.clock.elapsedTime;
+    // Scroll gently energizes the drift, so the atmosphere reacts to reading depth.
+    const energy = 1 + scroll.current * 1.6;
     for (let i = 0; i < count; i++) {
-      arr[i * 3 + 1] += speeds[i] * delta * 0.4;
+      arr[i * 3 + 1] += speeds[i] * delta * 0.4 * energy;
       arr[i * 3] += Math.sin(t * 0.2 + i) * delta * 0.03;
       if (arr[i * 3 + 1] > 8) arr[i * 3 + 1] = -8;
     }
     p.geometry.attributes.position.needsUpdate = true;
-    p.rotation.y = t * 0.01;
+    p.rotation.y = t * 0.01 + scroll.current * 0.35;
   });
 
   return (
@@ -123,18 +145,21 @@ function Beams() {
   );
 }
 
-function Rig() {
+function Rig({ scroll }: { scroll: { current: number } }) {
   const { camera, pointer } = useThree();
   useFrame(() => {
+    const s = scroll.current;
     camera.position.x += (pointer.x * 1.2 - camera.position.x) * 0.03;
-    camera.position.y += (pointer.y * 0.8 - camera.position.y) * 0.03;
-    camera.lookAt(0, 0, -4);
+    // Descend gently through the archive as the visitor scrolls.
+    camera.position.y += (pointer.y * 0.8 - s * 2.4 - camera.position.y) * 0.03;
+    camera.lookAt(0, -s * 1.4, -4);
   });
   return null;
 }
 
 export default function Environment({ quality = "high" }: { quality?: "high" | "low" }) {
   const count = quality === "low" ? 350 : 1100;
+  const scroll = useScrollProgress();
   return (
     <Canvas
       className="webgl-canvas"
@@ -145,9 +170,9 @@ export default function Environment({ quality = "high" }: { quality?: "high" | "
       <color attach="background" args={["#05050A"]} />
       <fog attach="fog" args={["#05050A", 7, 22]} />
       <ambientLight intensity={0.4} />
-      <Particles count={count} />
+      <Particles count={count} scroll={scroll} />
       {quality !== "low" && <Beams />}
-      <Rig />
+      <Rig scroll={scroll} />
     </Canvas>
   );
 }
