@@ -137,6 +137,19 @@ describe("server diagnose() with a mocked provider", () => {
     })) as unknown as typeof fetch;
     expect((await diagnose(report(), cfg, fetchImpl)).source).toBe("ghost");
   });
+
+  it("falls back when the model response is unexpectedly large (Content-Length cap)", async () => {
+    const json = vi.fn();
+    const fetchImpl = vi.fn(async () => ({
+      ok: true,
+      headers: { get: (k: string) => (k.toLowerCase() === "content-length" ? String(10_000_000) : null) },
+      json,
+    })) as unknown as typeof fetch;
+    const res = await diagnose(report(), cfg, fetchImpl);
+    expect(res.source).toBe("heuristic");
+    expect(json).not.toHaveBeenCalled();
+    expect(GhostResponseSchema.safeParse(res).success).toBe(true);
+  });
 });
 
 describe("client consultGhost()", () => {

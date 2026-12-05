@@ -11,7 +11,11 @@ import { APP_VERSION } from "../src/passport/passport.ts";
 loadEnv();
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
-const DIST = join(ROOT, "dist");
+// SEANCE_STATIC_DIR is a test seam (defaults to the production build dir) so the
+// static-serving hardening can be verified deterministically without a full build.
+const DIST = process.env.SEANCE_STATIC_DIR
+  ? resolve(process.env.SEANCE_STATIC_DIR)
+  : join(ROOT, "dist");
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || "0.0.0.0";
 const MAX_BODY = 256 * 1024; // reports are small; reject anything larger
@@ -103,8 +107,20 @@ function serveStatic(req: http.IncomingMessage, res: http.ServerResponse, pathna
     sendJson(res, 503, { error: "Frontend not built. Run `npm run build`." });
     return;
   }
+  // Decode the untrusted path safely: malformed percent-encoding or embedded NUL
+  // bytes are client errors (400) — never a 500 and never a filesystem probe.
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    sendJson(res, 400, { error: "Malformed request path" });
+    return;
+  }
+  if (decoded.includes("\0")) {
+    sendJson(res, 400, { error: "Malformed request path" });
+    return;
+  }
   // Normalize and confine to DIST (prevent path traversal).
-  const decoded = decodeURIComponent(pathname);
   const rel = normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   let filePath = join(DIST, rel);
   if (!filePath.startsWith(DIST + sep) && filePath !== DIST) {
@@ -113,10 +129,18 @@ function serveStatic(req: http.IncomingMessage, res: http.ServerResponse, pathna
   }
   if (existsSync(filePath) && statSync(filePath).isDirectory()) filePath = join(filePath, "index.html");
   if (!existsSync(filePath)) {
-    // SPA fallback for non-asset routes.
-    const hasExt = extname(rel) !== "";
-    filePath = hasExt ? join(DIST, "404.html") : join(DIST, "index.html");
-    if (!existsSync(filePath)) filePath = join(DIST, "index.html");
+    // A missing file WITH an extension is a real 404 — never substitute the HTML
+    // shell for a missing JS/CSS/asset (which masks broken builds and breaks clients).
+    if (extname(rel) !== "") {
+      sendJson(res, 404, { error: "Not found" });
+      return;
+    }
+    // SPA fallback: extensionless client routes resolve to the app shell.
+    filePath = join(DIST, "index.html");
+    if (!existsSync(filePath)) {
+      sendJson(res, 503, { error: "Frontend not built. Run `npm run build`." });
+      return;
+    }
   }
   const ext = extname(filePath).toLowerCase();
   const type = MIME[ext] || "application/octet-stream";

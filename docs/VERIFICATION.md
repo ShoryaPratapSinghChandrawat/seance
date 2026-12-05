@@ -6,6 +6,36 @@ are performed outside the codebase in a real browser or a deployment. Those
 release steps are operational, not missing development, and **no human-only check
 is claimed as passed**.
 
+## Reliability & safety hardening (v1.1 pass)
+
+A targeted, evidence-backed hardening pass over the existing app — no rewrite, no
+feature expansion, no change to the deterministic analysis, Passport semantics,
+Ghost-as-opinion rule, Ruffle version/configuration, or license. Three genuine
+improvements, each covered by a new automated test:
+
+1. **Static serving of untrusted paths.** Malformed percent-encoding (`/%zz`) and
+   embedded NUL bytes (`/foo%00bar`) now return **400** instead of falling through
+   to a 500; a missing file *with an extension* returns a real **404** (the HTML
+   shell is never substituted for a missing JS/CSS/asset); extensionless client
+   routes still resolve to the app shell (SPA). Path traversal stays confined to
+   the static root. Verified by `tests/server.test.ts` against a deterministic
+   fixture (via the `SEANCE_STATIC_DIR` test seam) and by live HTTP on the
+   production server: `/assets/missing.js`→404, `/archive/spectral-sigil`→200,
+   `/%zz`→400, `/foo%00bar`→400, `/../package.json`→404 (confined).
+2. **Ghost provider response cap.** `server/ghost.ts` refuses an unexpectedly
+   large model response by declared `Content-Length` (256 KB cap) *before*
+   buffering it, falling back to the labelled heuristic — defense-in-depth against
+   a misbehaving provider. Chunked responses remain bounded by the request
+   timeout. Verified by `tests/ghost.test.ts` (oversized → heuristic, body never
+   read).
+3. **Ruffle load resilience.** A failed self-hosted runtime-script load no longer
+   permanently disables playback: the cached rejection is cleared so a later
+   manifestation retries. Verified by `tests/runtime-load.test.ts` (first load
+   fails → `RUNTIME_UNAVAILABLE`, second load → `LOADED`).
+
+**Result:** typecheck clean; **68 tests across 10 files** green (was 62/9);
+production build succeeds. No existing behavior or test was removed.
+
 ## Automated (reproducible)
 
 Run `npm test` and `npm run build`.
@@ -25,9 +55,9 @@ Run `npm test` and `npm run build`.
 | Production build | `vite build` | bundles app + fonts; copies Ruffle + samples into `dist/` |
 | License review | dependency scan | 160 packages, **no copyleft**; see `THIRD_PARTY.md` |
 
-**Result at last run:** 62 tests passing across 9 files on **both Node 20.19.0 and
-Node 22.22.3**; `tsc` clean; production build succeeds on both. CI runs the same
-three steps (typecheck · test · build) on Node 20 and 22.
+**Result at last run:** 68 tests passing across 10 files; `tsc` clean; production
+build succeeds. CI runs the same three steps (typecheck · test · build) on Node 20
+and 22. (The suite grew from 62/9 with the v1.1 hardening tests above.)
 
 ## Source-verified Ruffle integration (v0.8.0)
 

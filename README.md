@@ -16,7 +16,7 @@ in your browser with **Ruffle**, and receive an honest **Preservation Passport**
 
 **Status: v1 feature-complete.** The analyzer, Ghost Agent, self-hosted Ruffle
 runtime, Preservation Passport and chamber UI are all implemented. Automated
-tests (62), type-check and the production build are green in CI. Live-browser
+tests (68), type-check and the production build are green in CI. Live-browser
 confirmation has passed on the production build — a sample runs to a **RESURRECTED**
 passport with zero page errors — and a narrated, captioned demo video is included.
 **Deployed live at [seance-production.up.railway.app](https://seance-production.up.railway.app)**
@@ -153,7 +153,7 @@ or Vercel (frontend) + Railway (backend). Step-by-step: [`docs/DEPLOY.md`](docs/
 Other scripts:
 
 ```sh
-npm test           # Vitest + fast-check (62 tests)
+npm test           # Vitest + fast-check (68 tests)
 npm run typecheck  # tsc --noEmit
 npm run samples    # regenerate the original sample artifacts
 ```
