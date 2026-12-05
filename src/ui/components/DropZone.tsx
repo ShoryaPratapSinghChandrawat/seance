@@ -1,13 +1,15 @@
 import { useRef, useState } from "react";
-import { SAMPLES, type SampleDef } from "../../samples";
 
 interface Props {
   onFile: (f: File) => void;
-  onSample: (s: SampleDef) => void;
   busy: boolean;
 }
 
-export default function DropZone({ onFile, onSample, busy }: Props) {
+/**
+ * The summon circle — upload-only. The original sample relics live in the Archive
+ * section; this is where a visitor brings their own .swf. Bytes are read locally.
+ */
+export default function DropZone({ onFile, busy }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
 
@@ -37,7 +39,7 @@ export default function DropZone({ onFile, onSample, busy }: Props) {
         <div className="dropzone-ring" aria-hidden="true" />
         <div className="dropzone-inner">
           <p className="dropzone-title">Place the artifact<br />within the circle</p>
-          <p className="dropzone-hint">Drop a .swf file here, or choose one. It is examined in your browser and never uploaded.</p>
+          <p className="dropzone-hint">Drop a .swf file here, or choose one. It is examined in your browser and never uploaded. Prefer a relic? <a className="archive-link" href="#archive">Browse the Archive ↑</a></p>
           <span className="btn btn-primary btn-sm">{busy ? "Reading…" : "Choose an artifact"}</span>
           <p className="dropzone-meta">SWF · up to 32 MB · FWS / CWS / ZWS</p>
         </div>
@@ -49,36 +51,10 @@ export default function DropZone({ onFile, onSample, busy }: Props) {
           onChange={(e) => handleFiles(e.target.files)}
         />
       </div>
-
-      <div className="summon-side">
-        <p className="privacy-note">
-          <strong>The bytes stay with you.</strong> SÉANCE analyzes the file locally. Only the evidence
-          report (JSON) may be sent to the Ghost Agent, and only if you ask. Nothing executes on a server.
-        </p>
-        <div>
-          <p className="label samples-label">Summon a sample artifact</p>
-          <div className="sample-grid">
-            {SAMPLES.map((s) => (
-              <button
-                key={s.id}
-                className="sample-btn"
-                data-showcase={s.kind === "showcase"}
-                onClick={() => onSample(s)}
-                disabled={busy}
-              >
-                <span className="sample-name">
-                  {s.name}
-                  <span className={"sample-tag" + (s.kind === "fixture" ? " fixture" : "")}>
-                    {s.kind === "showcase" ? "demo" : "fixture"}
-                  </span>
-                </span>
-                <span className="sample-blurb">{s.blurb}</span>
-                <span className="sample-expected">→ {s.expected}{s.constructed ? " · constructed" : ""}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <p className="privacy-note">
+        <strong>The bytes stay with you.</strong> SÉANCE analyzes the file locally. Only the evidence
+        report (JSON) may be sent to the Ghost Agent, and only if you ask. Nothing executes on a server.
+      </p>
     </div>
   );
 }

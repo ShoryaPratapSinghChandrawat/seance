@@ -8,6 +8,15 @@ import App from "../src/ui/App";
 // --- jsdom environment shims -------------------------------------------------
 beforeEach(() => {
   window.matchMedia = vi.fn().mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }) as unknown as typeof window.matchMedia;
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() { return []; }
+    root = null;
+    rootMargin = "";
+    thresholds = [];
+  } as unknown as typeof IntersectionObserver;
   Element.prototype.scrollIntoView = vi.fn();
   window.scrollTo = vi.fn();
   URL.createObjectURL = vi.fn(() => "blob:mock");
@@ -46,7 +55,7 @@ function installFakeRuffle() {
 describe("SÉANCE full ritual flow", () => {
   it("renders the chamber, summon circle and original samples", () => {
     render(<App />);
-    expect(screen.getByText(/deserve to/i)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/never really dies/i);
     expect(screen.getByLabelText(/Upload a SWF artifact/i)).toBeTruthy();
     // Two showcase demos + four fixtures.
     expect(screen.getByText("Spectral Sigil")).toBeTruthy();

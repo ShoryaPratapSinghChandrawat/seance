@@ -36,6 +36,39 @@ improvements, each covered by a new automated test:
 **Result:** typecheck clean; **68 tests across 10 files** green (was 62/9);
 production build succeeds. No existing behavior or test was removed.
 
+## Cinematic 3D redesign (presentation pass)
+
+A full visual redesign of the presentation layer around the unchanged application
+core. The analyzer, Ghost client, Passport evaluator, Ruffle adapter, server, and
+all ritual semantics are untouched; the six original samples and their measured
+outcomes are unchanged. What changed is how the app is staged:
+
+- **Living WebGL atmosphere.** A lazy-loaded particle/volumetric-light environment
+  behind the whole page, plus a hero séance table (obsidian pedestal, engraved rune
+  ring, crystalline planchette, energy rings) with four floating digital relics —
+  floppy disk, CRT terminal, resurrection log, spectral invader. All geometry and
+  textures are procedural (no external assets); the log's artifact count is derived
+  from the real sample manifest, never an invented statistic.
+- **Capability-gated rendering.** `useCapability` honors `prefers-reduced-motion`
+  (static original SVG sigil instead of WebGL), simplifies to a static low-quality
+  scene on small/low-core devices, and falls back to the SVG sigil when WebGL is
+  unavailable. `MotionConfig reducedMotion="user"` and a CSS reduced-motion block
+  cover the DOM layer. The 3D chunks are code-split and only fetched on capable
+  devices.
+- **Real data only.** The Archive renders the six actual samples with their honest
+  DEMO/FIXTURE tags and measured outcome paths; the chamber binds to the real
+  summon → reading → ghost → manifestation → passport flow and real APIs.
+
+**Verified in a real headless Chromium against the production build:** WebGL canvas
+active; the full ritual driven through the real UI (summon Spectral Sigil → reading
+→ consult → manifest) ends at a genuine **RESURRECTED** passport with **zero
+console/page/CSP errors**; the mobile viewport renders the simplified scene with all
+relics present. Typecheck clean; **68 tests across 10 files** still green; production
+build succeeds with lazy 3D chunks (`SeanceTable` ≈ 122.7 kB, `textures` ≈ 870.4 kB,
+`Environment` ≈ 2.8 kB; main bundle ≈ 529.5 kB / 165.5 kB gzip). The 20-second
+[`seance-promo.mp4`](media/seance-promo.mp4) is a real screen recording of these
+implemented scenes (live WebGL + the actual ritual), not a mockup.
+
 ## Automated (reproducible)
 
 Run `npm test` and `npm run build`.

@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useReducer, useRef } from "react";
+import { MotionConfig } from "motion/react";
 import { analyzeArtifact, type ArtifactReport } from "../analyzer/index";
 import { consultGhost, type GhostResponse } from "../ghost/index";
 import { buildPassport, serializePassport, type PreservationPassport } from "../passport/index";
 import type { RuntimeOutcome } from "../passport/status";
 import { rufflePlugin, RUFFLE_VERSION, type RuntimeHandle } from "../runtime/index";
-import { loadSampleBytes, SAMPLES, type SampleDef } from "../samples";
+import { loadSampleBytes, type SampleDef } from "../samples";
 import Background from "./components/Background";
-import SpecimenCard, { type SpecimenState } from "./components/SpecimenCard";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Archive from "./components/Archive";
+import About from "./components/About";
 import StepRail from "./components/StepRail";
 import DropZone from "./components/DropZone";
 import ReadingPanel from "./components/ReadingPanel";
@@ -92,6 +96,9 @@ export default function App() {
 
   const scrollToChamber = () => {
     document.getElementById("chamber")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const scrollToArchive = () => {
+    document.getElementById("archive")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const makePassport = useCallback((outcome: RuntimeOutcome, attempted: boolean): PreservationPassport | null => {
@@ -209,11 +216,6 @@ export default function App() {
   }, []);
 
   // Derived presentation state.
-  const specimenState: SpecimenState =
-    state.phase === "idle" || state.phase === "analyzing" ? "idle"
-    : state.phase === "reading" ? "reading"
-    : state.phase === "manifesting" ? "manifesting"
-    : "verdict";
   const stepActive = state.phase === "idle" || state.phase === "analyzing" ? 0 : state.phase === "reading" ? 1 : state.phase === "manifesting" ? 2 : 3;
   const stepDone: number[] = [];
   if (state.phase !== "idle") stepDone.push(0);
@@ -224,43 +226,21 @@ export default function App() {
   const canManifest = state.report?.format === "SWF";
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="page-shell">
       <Background />
+      <Nav onEnter={scrollToChamber} />
 
-      <header className="topbar">
-        <a className="wordmark" href="#home" aria-label="SÉANCE home">
-          <span className="sigil" aria-hidden="true">✳</span>
-          <span>SÉANCE</span>
-        </a>
-        <nav className="topnav" aria-label="Primary">
-          <a href="#chamber">The Chamber</a>
-          <a href="#how">How it works</a>
-          <a href="#limits">Limits</a>
-        </nav>
-        <span className="topbar-note"><span className="status-dot" aria-hidden="true" />PRESERVATION LAB · V1</span>
-      </header>
+      <main>
+        <Hero onBegin={scrollToChamber} onExplore={scrollToArchive} />
 
-      <section className="hero" id="home" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow"><span>FIELD NOTE 001</span><span className="eyebrow-line" /></p>
-          <h1 id="hero-title">Some things<br />deserve to <em>run</em><br />again.</h1>
-          <p className="intro">
-            SÉANCE is a preservation lab for software left behind by the web. Drop a legacy Flash
-            artifact, examine it deterministically, optionally ask the Ghost Agent to interpret the
-            evidence, and let Ruffle give it a chance to speak again — with an honest verdict.
-          </p>
-          <div className="hero-actions">
-            <button className="btn btn-primary" onClick={scrollToChamber}>Enter the chamber</button>
-            <button className="btn" onClick={() => summonSample(SAMPLES[0])}>Summon a sample</button>
-          </div>
-        </div>
-        <SpecimenCard state={specimenState} fileName={state.fileName} />
-      </section>
+        <Archive onSample={summonSample} busy={state.phase === "analyzing"} />
 
-      <section className="section" id="chamber" aria-labelledby="chamber-title">
+        <section className="section chamber" id="chamber" aria-labelledby="chamber-title">
         <div className="section-head">
-          <span className="section-index">§ 01</span>
+          <span className="section-index">§ 02</span>
           <div>
+            <p className="eyebrow"><span>THE SÉANCE</span><span className="eyebrow-line" /></p>
             <h2 className="section-title" id="chamber-title">The Chamber</h2>
             <p className="section-sub">Summon an artifact, read its evidence, manifest it in the browser, and receive its Preservation Passport.</p>
           </div>
@@ -272,13 +252,13 @@ export default function App() {
           {state.phase === "analyzing" ? "Reading the artifact." : state.phase === "reading" && state.report ? "Reading complete." : state.phase === "verdict" ? "Passport issued." : ""}
         </div>
 
-        {showSummon && <DropZone onFile={summonFile} onSample={summonSample} busy={state.phase === "analyzing"} />}
+        {showSummon && <DropZone onFile={summonFile} busy={state.phase === "analyzing"} />}
 
         {state.error && (
           <div className="ghost-message" role="alert">
             <div className="gm-title">The artifact could not be read</div>
             <p>{state.error}</p>
-            <p className="gm-next">Try another file, or summon a sample artifact below.</p>
+            <p className="gm-next">Try another file, or summon a relic from the Archive.</p>
             <button className="btn btn-sm" style={{ marginTop: 12 }} onClick={reset}>Return to the circle</button>
           </div>
         )}
@@ -319,16 +299,20 @@ export default function App() {
             )}
           </>
         )}
-      </section>
+        </section>
 
-      <HowItWorks />
-      <Limits />
+        <HowItWorks />
+        <About />
+        <Limits />
+      </main>
 
       <footer className="footer">
+        <span className="footer-mark">SÉANCE</span>
         <span>MADE FOR THE FRAGILE THINGS WE KEEP</span>
         <span>NO TELEMETRY · NO TRACKING · BYTES STAY LOCAL</span>
-        <span>V. 0.1 — SWF + RUFFLE · MIT</span>
+        <span>SWF + RUFFLE · MIT</span>
       </footer>
     </div>
+    </MotionConfig>
   );
 }

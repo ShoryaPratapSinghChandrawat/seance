@@ -2,7 +2,7 @@ export default function Limits() {
   return (
     <section className="section limits-section" id="limits" aria-labelledby="limits-title">
       <div className="section-head">
-        <span className="section-index">§ 03</span>
+        <span className="section-index">§ 05</span>
         <div>
           <h2 className="section-title" id="limits-title">Safety &amp; honest limits</h2>
           <p className="section-sub">What SÉANCE protects against, and what it does not claim. No emulator is a perfect sandbox, and no verdict is a guarantee.</p>

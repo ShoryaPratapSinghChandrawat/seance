@@ -15,7 +15,7 @@ export default function HowItWorks() {
   return (
     <section className="section how-section" id="how" aria-labelledby="how-title">
       <div className="section-head">
-        <span className="section-index">§ 02</span>
+        <span className="section-index">§ 03</span>
         <div>
           <h2 className="section-title" id="how-title">How the séance works</h2>
           <p className="section-sub">Four movements, one principle: the evidence speaks, the runtime decides, and the verdict stays honest.</p>
