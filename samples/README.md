@@ -41,4 +41,6 @@ uses Python's standard-library `lzma` to produce a `.lzma` stream, then strips t
 The analyzer's parsing of these fixtures is covered by automated tests
 (`tests/samples.test.ts`). Whether each fixture *visually runs* in Ruffle is a
 real-browser check (Ruffle is WebAssembly and cannot execute in the Node/jsdom
-test environment). See `docs/VERIFICATION.md` for the pending human checks.
+test environment). The spectral sigil has been confirmed running to a
+**RESURRECTED** passport in headless Chromium on the production build; see
+`docs/VERIFICATION.md` for the verification matrix and the live-browser result.

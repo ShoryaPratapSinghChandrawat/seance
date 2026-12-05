@@ -120,7 +120,13 @@ ul { margin: 0; }
 }
 
 /* ---------- Layout ---------- */
-.page-shell { position: relative; min-height: 100vh; }
+#root { pointer-events: none; }
+/* page-shell forms a stacking context so the world canvas (negative z) stays above
+   the body background and remains hit-testable through the transparent content. */
+.page-shell { position: relative; min-height: 100vh; pointer-events: none; z-index: 0; }
+/* Content blocks capture input; empty areas fall through to the world canvas so
+   the relics stay hoverable/clickable and the camera parallaxes with the pointer. */
+.topbar, .section, .footer, .hero-copy { pointer-events: auto; }
 main { display: block; }
 .section {
   max-width: var(--maxw);
@@ -244,16 +250,24 @@ main { display: block; }
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
   max-width: var(--maxw);
   margin: 0 auto;
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  display: flex;
   align-items: center;
-  gap: 30px;
   padding: 140px 28px 80px;
+  /* Let pointer events fall through the empty right side to the world canvas. */
+  pointer-events: none;
 }
-.hero-copy { position: relative; z-index: 2; }
+/* Local readability gradient behind the typography only — the world stays visible. */
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(5, 5, 10, 0.82) 0%, rgba(5, 5, 10, 0.55) 34%, rgba(5, 5, 10, 0) 62%);
+  pointer-events: none;
+}
+.hero-copy { position: relative; z-index: 2; max-width: 620px; pointer-events: auto; }
 .hero-eyebrow { margin-bottom: 22px; }
 .hero-title {
   font-family: var(--serif);
@@ -287,18 +301,10 @@ main { display: block; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ghost); box-shadow: 0 0 12px var(--ghost); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { opacity: 0.5; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
 
-.hero-stage { position: relative; height: min(72vh, 640px); z-index: 1; }
-/* Soft-fade the WebGL canvas edges so the composer's opaque output never shows
-   a rectangular seam against the page atmosphere. */
-.hero-stage .webgl-canvas {
-  -webkit-mask-image: radial-gradient(115% 115% at 50% 50%, #000 68%, transparent 98%);
-  mask-image: radial-gradient(115% 115% at 50% 50%, #000 68%, transparent 98%);
-}
-.hero-stage-glow {
-  position: absolute; inset: 6% 0 0 0;
-  background: radial-gradient(60% 55% at 50% 55%, rgba(155, 112, 255, 0.28), transparent 70%);
-  filter: blur(30px);
-}
+/* The world canvas is full-viewport behind content; it receives pointer events in
+   uncovered areas (the hero's empty right side) for relic hover/click + parallax. */
+.bg-layer .webgl-canvas { pointer-events: auto; }
+.bg-sigil { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0.7; }
 .sigil-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
 .sigil-fallback svg { width: min(100%, 520px); height: auto; filter: drop-shadow(0 0 40px rgba(155, 112, 255, 0.4)); }
 
@@ -525,9 +531,15 @@ main { display: block; }
 .footer {
   max-width: var(--maxw);
   margin: 40px auto 0;
-  padding: 50px 28px 60px;
+  padding: 64px 28px 64px;
   border-top: 1px solid rgba(155, 112, 255, 0.18);
-  display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+  display: flex; flex-direction: column; gap: 36px; align-items: center; text-align: center;
+}
+.footer-close { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.footer-sigil { width: 56px; height: 56px; color: var(--ghost); filter: drop-shadow(0 0 16px rgba(155, 112, 255, 0.45)); }
+.footer-line { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.6vw, 28px); color: var(--cream); letter-spacing: 0.01em; }
+.footer-meta {
+  width: 100%; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
 }
 .footer .footer-mark { font-family: var(--serif); font-size: 20px; letter-spacing: 0.2em; color: var(--silver); text-transform: none; }
@@ -539,8 +551,9 @@ main { display: block; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 120px; }
-  .hero-stage { height: 52vh; order: -1; }
+  .hero { min-height: 100svh; padding-top: 110px; align-items: flex-end; padding-bottom: 64px; }
+  .hero::before { background: linear-gradient(180deg, rgba(5, 5, 10, 0.1) 0%, rgba(5, 5, 10, 0.6) 40%, rgba(5, 5, 10, 0.93) 100%); }
+  .hero-copy { max-width: 100%; }
   .chamber-grid, .about-grid, .limits-grid { grid-template-columns: 1fr; }
   .relic-grid { grid-template-columns: repeat(2, 1fr); }
   .pipeline { grid-template-columns: repeat(2, 1fr); }

@@ -18,9 +18,8 @@ engineering rigor · future scope · close.
 The deck describes **real** features and the **real** spec-driven process. It does
 **not** claim fabricated Kiro tool usage. The "How it was built" slide labels the
 `.kiro/` artifacts as Kiro-compatible with AI-assisted implementation. For the
-hackathon's Kiro requirement and write-up, see
-[`../KIRO_WRITEUP_TEMPLATE.md`](../KIRO_WRITEUP_TEMPLATE.md) — use Kiro for real,
-then document it truthfully.
+build process and provenance, see [`../KIRO_WRITEUP.md`](../KIRO_WRITEUP.md) and
+the full record in [`../../.kiro/KIRO_USAGE.md`](../../.kiro/KIRO_USAGE.md).
 
 ## Regenerate
 Requires Python 3 and the real screenshots in `docs/media/`:

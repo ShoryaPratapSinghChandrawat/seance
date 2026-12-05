@@ -236,11 +236,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="page-shell">
-      <Background />
+      <Background actions={{ onArchive: scrollToArchive, onChamber: scrollToChamber, onHow: scrollToHow, onSummon: summonSigil }} />
       <Nav onEnter={scrollToChamber} />
 
       <main>
-        <Hero onBegin={scrollToChamber} onExplore={scrollToArchive} onHow={scrollToHow} onSummon={summonSigil} />
+        <Hero onBegin={scrollToChamber} onExplore={scrollToArchive} />
 
         <Archive onSample={summonSample} busy={state.phase === "analyzing"} />
 
@@ -315,10 +315,21 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <span className="footer-mark">SÉANCE</span>
-        <span>MADE FOR THE FRAGILE THINGS WE KEEP</span>
-        <span>NO TELEMETRY · NO TRACKING · BYTES STAY LOCAL</span>
-        <span>SWF + RUFFLE · MIT</span>
+        <div className="footer-close">
+          <svg className="footer-sigil" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
+            <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1" />
+            <path d="M32 18 L44 42 Q32 37 20 42 Z" fill="currentColor" fillOpacity="0.5" />
+            <circle cx="32" cy="33" r="3.5" fill="none" stroke="currentColor" strokeOpacity="0.6" />
+          </svg>
+          <p className="footer-line">The séance ends. The evidence remains.</p>
+        </div>
+        <div className="footer-meta">
+          <span className="footer-mark">SÉANCE</span>
+          <span>MADE FOR THE FRAGILE THINGS WE KEEP</span>
+          <span>NO TELEMETRY · NO TRACKING · BYTES STAY LOCAL</span>
+          <span>SWF + RUFFLE · MIT</span>
+        </div>
       </footer>
     </div>
     </MotionConfig>

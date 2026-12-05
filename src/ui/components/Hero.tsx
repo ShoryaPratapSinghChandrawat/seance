@@ -1,9 +1,4 @@
-import { lazy, Suspense } from "react";
 import { motion } from "motion/react";
-import { useCapability } from "../three/useCapability";
-import SigilFallback from "./SigilFallback";
-
-const SeanceTable = lazy(() => import("../three/SeanceTable"));
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -19,15 +14,14 @@ const word = {
 interface Props {
   onBegin: () => void;
   onExplore: () => void;
-  onHow: () => void;
-  onSummon: () => void;
 }
 
-export default function Hero({ onBegin, onExplore, onHow, onSummon }: Props) {
-  const { reduced, low, webgl } = useCapability();
-  const show3D = webgl && !reduced;
-  const actions = { onArchive: onExplore, onChamber: onBegin, onHow, onSummon };
-
+/**
+ * The hero typography column. The 3D séance chamber lives behind the whole page
+ * (see Background/SceneWorld), so this is a single readable column over the world —
+ * not a container holding a 3D widget.
+ */
+export default function Hero({ onBegin, onExplore }: Props) {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -88,17 +82,6 @@ export default function Hero({ onBegin, onExplore, onHow, onSummon }: Props) {
           <span className="as-divider" aria-hidden="true" />
           <span className="as-text">A few signals remain…</span>
         </motion.div>
-      </div>
-
-      <div className="hero-stage" aria-hidden="true">
-        <div className="hero-stage-glow" />
-        {show3D ? (
-          <Suspense fallback={<SigilFallback />}>
-            <SeanceTable quality={low ? "low" : "high"} actions={actions} />
-          </Suspense>
-        ) : (
-          <SigilFallback />
-        )}
       </div>
     </section>
   );

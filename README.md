@@ -35,7 +35,7 @@ Everything a reviewer needs, one click away:
 | **[✨ Cinematic promo (MP4)](docs/media/seance-promo.mp4)** | **0:20** real screen recording of the redesigned 3D experience — living hero, the Archive, and the full ritual to a **RESURRECTED** passport |
 | **[🎞️ Deck walkthrough video (MP4)](docs/pitch/SEANCE-demo.mp4)** | 2:48 video of the full pitch deck, slide by slide |
 | **[🚀 Deploy guide](docs/DEPLOY.md)** | One-click Railway / Render / Vercel instructions |
-| **[📝 Kiro write-up template](docs/KIRO_WRITEUP_TEMPLATE.md)** | Honest usage guidance for the submission write-up |
+| **[📝 Build write-up](docs/KIRO_WRITEUP.md)** | How SÉANCE was built — the real spec-driven process and provenance |
 
 <p align="center">
   <img src="docs/media/01-home.png" alt="SÉANCE — the preservation chamber" width="100%">
@@ -85,10 +85,9 @@ recording of the redesigned experience: the living WebGL séance chamber, the
 Archive of original relics, and the full ritual ending at a genuine **RESURRECTED**
 passport. The screenshots below are captured from this same production build.
 
-> **YouTube:** _add the public link here after uploading._ The GIF above is the
-> inline, auto-playing preview — GitHub renders GIFs inline but not repository
-> MP4 files, so the full video is linked above. Recording notes:
-> [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+> The GIF above is the inline, auto-playing preview — GitHub renders GIFs inline
+> but not repository MP4 files, so the full narrated video is linked above.
+> Recording notes: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## Tour — where to click, what it does
 
@@ -242,7 +241,6 @@ and never executes anything. Uploaded files run only in the user's browser.
 See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the automated verification
 matrix and the live-browser confirmation on the production build. The app is
 deployed live at [seance-production.up.railway.app](https://seance-production.up.railway.app).
-Remaining owner release step: upload the demo video to YouTube.
 
 ## Status meanings
 
